@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Mouse Scroll",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "vRO9evHwGEOI9gneB742qw",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/vRO9evHwGEOI9gneB742qw",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-15T20:03:48.9518901Z",
+  "Updated": "2026-07-15T20:03:48.9518901Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

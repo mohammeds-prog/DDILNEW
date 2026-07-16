@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="MSoZrL5D80-5KXCRt7xOcA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708000691171-04" CVScreenId="a60f4f87-67e8-4678-a848-bd08ee313ac2" CvTextArea="536, 431, 122, 16" CvTextArgument="Dental Benefits" CvType="Text" DesignTimeRectangle="536, 431, 122, 16" ElementVisibilityArgument="Interactive" Guid="7663dca2-2e33-4f4f-af6f-bd83608ff1cd" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="707, 433, 87, 15" ElementType="Text" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__text-label' parentid='mat-tab-link-1' tag='SPAN' type='' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Limitations &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Limitations' /&gt;" Guid="10a1b1cc-9d1f-45b8-9575-cf66478b7618" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="f993be3b0fb20d64d285acaca4420c3e.jpg" xmlns="">0tnIb5DlTAkit8-k0_-UTxQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

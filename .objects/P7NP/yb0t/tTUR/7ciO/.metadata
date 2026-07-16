@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Panduit Corporation",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "7ciOg0BZT0et6_6IVyPn1w",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/7ciOg0BZT0et6_6IVyPn1w",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-15T15:46:14.0991622Z",
+  "Updated": "2026-07-15T15:46:14.0991622Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="zOF3kuWbJkig_SrIa5i1JQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708083831371-02" CVScreenId="5a5d572e-6f7b-44f7-92c4-f6e38a755b44" CvElementArea="521, 402, 903, 32" CvType="InputBox" DesignTimeRectangle="513, 412, 900, 20" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='mat-select-value-0' tag='DIV' /&gt;" Guid="0d47c1de-0e70-4aeb-adc0-e84c753bea6d" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="819, 316, 123, 48" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='mat-tab-link-2' tag='A' type='' class='mdc-tab mat-mdc-tab-link mat-focus-indicator mdc-tab--active mdc-tab-indicator--active' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Coverage &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Coverage' /&gt;" Guid="5bad0c6d-289c-41b6-bcff-78b19b0af200" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="c0890406ca7d0f85509efe68beb3876a.jpg" xmlns="">03Vrr2Dyzuk6gCxdCYM42jg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

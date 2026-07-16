@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="rZhGpnhPSkyE_osDty1j9w" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708034739827-03" DesignTimeRectangle="572, 671, 34, 24" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aria-role='button' tag='BUTTON' type='button' /&gt;" Guid="036f2b86-02f4-44dd-ba8c-295a2db1b5e6" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="1246bda06d014eafbe8983b417b70780.jpg" xmlns="">09bV6w_jWPEeAsYINc8R1_w</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

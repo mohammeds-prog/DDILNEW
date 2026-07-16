@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="FtzwCTkuR0-uk3TbXoT_mg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708069250138-01" CVScreenId="152f7a30-8398-4ab0-8c33-ec1955d3b99a" CvElementArea="1145, 389, 62, 28" CvType="InputBox" DesignTimeRectangle="1147, 390, 56, 24" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-select-2' tag='DIV' /&gt;" Guid="8ec42636-4215-4a3d-97d3-e398a8560da6" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="1024, 391, 115, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='mat-paginator-page-size-label-1' tag='DIV' type='' class='mat-mdc-paginator-page-size-label' aaname=' Items per page: ' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Items per page:' /&gt;" Guid="0891bb85-88da-4f96-8181-a5ac5ac1532e" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="3e99fc141e87d108c3bd129f83d9cf4d.jpg" xmlns="">0NYIIwNKnHE67NBj02tNUbQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

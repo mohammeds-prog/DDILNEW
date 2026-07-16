@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="gJGj2EIG5EmSlaEfxKLhZA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708083831371-02" DesignTimeRectangle="627, 399, 682, 238" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;mat-dialog-container&amp;gt;div&amp;gt;div&amp;gt;ks-procedure-code-details-dialog&amp;gt;div&amp;gt;mat-tab-group&amp;gt;div&amp;gt;mat-tab-body&amp;gt;div&amp;gt;div&amp;gt;mat-accordion&amp;gt;mat-expansion-panel&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' parentid='cdk-accordion-child-32' tag='DIV' /&gt;" Guid="e48d5948-fe13-4a61-97c5-f1a9383a29ce" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="8f47e9a11ab26d299a5a69ab632e2fe5.jpg" xmlns="">0B7EoX6uXKE2ZDePSLL27LQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

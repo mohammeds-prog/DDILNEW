@@ -1,0 +1,13 @@
+﻿{
+  "Name": "MAT-TABLE",
+  "Type": "Element",
+  "Id": "ikVntTxQLUyuHkDso1CmBw",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/ikVntTxQLUyuHkDso1CmBw",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-15T15:43:01.0184466Z",
+  "Updated": "2026-07-15T15:43:01.0184466Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

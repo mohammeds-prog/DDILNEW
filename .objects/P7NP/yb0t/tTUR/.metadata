@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Chrome Provider Portal",
+  "Type": "Screen",
+  "Id": "tTUR2MNvGEimvOBCTecc_Q",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/yb0t8quEvEyxN8dUX9gKRw",
+  "Created": "2026-07-13T15:45:07.3050432Z",
+  "Updated": "2026-07-13T15:45:07.3050432Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

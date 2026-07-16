@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="CVcI4M4Nrk2UoZjFuYYj7A" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708034739827-03" CVScreenId="3e08fabd-877b-4110-a98f-124ce207ec0e" CvElementArea="1210, 844, 109, 43" CvTextArea="1235, 856, 58, 15" CvTextArgument="CLOSE" CvType="Button" DesignTimeRectangle="1210, 844, 109, 43" ElementVisibilityArgument="Interactive" Guid="10d38578-4b1d-4693-8b91-86f9775d8fe6" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="644, 783, 54, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='History' parentid='mat-expansion-panel-header-1' tag='SPAN' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='History' /&gt;" Guid="db123d6a-0928-480f-8f0d-8b9be9986d6e" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="fc7f44daece026d3eb62d62d591161ff.jpg" xmlns="">0LtzqsrnyX0mQC4theRvIsQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

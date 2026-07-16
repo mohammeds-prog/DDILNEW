@@ -1,0 +1,14 @@
+﻿{
+  "Name": "IL000021002132-FUWAD AL…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "dqY9QX67Jkqb5An4ksWEAQ",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/dqY9QX67Jkqb5An4ksWEAQ",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-13T15:47:59.569088Z",
+  "Updated": "2026-07-13T15:47:59.569088Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

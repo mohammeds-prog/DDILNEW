@@ -1,0 +1,13 @@
+﻿{
+  "Name": "History",
+  "Type": "Element",
+  "Id": "IPMSyAdpzUmd3dUdCeRT-g",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/IPMSyAdpzUmd3dUdCeRT-g",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-14T14:05:57.9024706Z",
+  "Updated": "2026-07-14T14:05:57.9024706Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

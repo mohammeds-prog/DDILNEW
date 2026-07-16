@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="GuQG57quU0yxpdZ9CAKNaQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708083831371-02" CVScreenId="7ace7f5e-e878-4f63-a74a-033ed0aa7d88" CvTextArea="527, 657, 611, 15" CvTextArgument="ILO00019032619-MANAS CHUG-3103 111TH ST STE 131-NAPERVILLE-605640000" CvType="Text" DesignTimeRectangle="513, 644, 910, 42" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='mat-option-5' tag='MAT-OPTION' /&gt;" Guid="2b76b6a6-ea15-49df-9188-aa3c2f2eca23" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="513, 434, 910, 42" FuzzySelectorArgument="&lt;webctrl id='mat-option-0' tag='MAT-OPTION' type='' class='mat-mdc-option mdc-list-item mat-mdc-option-active' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Select Provider' /&gt;" Guid="1a6e438b-1a55-4635-8f06-57422689019b" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="164e1a5c47e78bb4b13d87c4856b03b0.jpg" xmlns="">0uQJb26FMikyYZ1OimrrLvQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Dental Benefits Limitat…",
+  "Type": "Element",
+  "TaxonomyType": "Icon",
+  "Id": "w1BZCCXKAEqMxEkdUm8I8Q",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/w1BZCCXKAEqMxEkdUm8I8Q",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-15T20:07:41.1860863Z",
+  "Updated": "2026-07-15T20:07:41.1860863Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

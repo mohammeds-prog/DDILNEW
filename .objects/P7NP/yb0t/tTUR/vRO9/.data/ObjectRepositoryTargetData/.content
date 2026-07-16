@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="LHWRfVbDBEe2tmXi13cXyg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708069250138-01" CVScreenId="f93132ed-aac9-43b4-aeb5-f6d377dc1b12" CvTextArea="511, 571, 46, 13" CvTextArgument="Status:" CvType="Text" DesignTimeRectangle="513, 572, 280, 12" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Status:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' /&gt;" Guid="08ea043d-dc77-461d-bcb5-02b8b7b7cde8" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="513, 542, 280, 12" FuzzySelectorArgument="&lt;webctrl class='table-info--label' type='' parentid='mat-tab-nav-panel-0' tag='SPAN' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;Termination Date: &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Termination Date:' /&gt;" Guid="af0320e4-fa9d-4394-bce5-a94ebf5badfb" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="198340542ca7f5d9426f6c0b9d1aac88.jpg" xmlns="">0k2dj6wImOke6v7HvbOH0lw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">None</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

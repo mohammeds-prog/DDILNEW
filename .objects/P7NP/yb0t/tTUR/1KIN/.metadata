@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Limitations",
+  "Type": "Element",
+  "Id": "1KINpCnZ8k-Eg1iyC0OaFQ",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/1KINpCnZ8k-Eg1iyC0OaFQ",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-15T15:45:37.3482668Z",
+  "Updated": "2026-07-15T15:45:37.3482668Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

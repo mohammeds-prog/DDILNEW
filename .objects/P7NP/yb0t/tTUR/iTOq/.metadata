@@ -1,0 +1,13 @@
+﻿{
+  "Name": "TABLE",
+  "Type": "Element",
+  "Id": "iTOqm2P4M02VFYYoiQimkA",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/iTOqm2P4M02VFYYoiQimkA",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-16T18:08:46.6503303Z",
+  "Updated": "2026-07-16T18:08:46.6503303Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

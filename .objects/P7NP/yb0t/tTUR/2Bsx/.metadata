@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Items per page",
+  "Type": "Element",
+  "Id": "2Bsx24mPyU2_qFqAkwlhAQ",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/2Bsx24mPyU2_qFqAkwlhAQ",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-15T21:21:45.2287201Z",
+  "Updated": "2026-07-15T21:21:45.2287201Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

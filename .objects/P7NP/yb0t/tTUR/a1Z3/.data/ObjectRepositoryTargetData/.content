@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="sGTyWR7QzkunNEVAqs0deQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708034739827-03" CVScreenId="079e242b-9df9-498e-aa7f-7a564f08045e" CvElementArea="1324, 653, 110, 43" CvTextArea="1349, 667, 59, 15" CvTextArgument="CLEAR" CvType="Button" DesignTimeRectangle="1324, 653, 110, 43" ElementVisibilityArgument="Interactive" Guid="b3622050-6fe7-4ec2-a850-04d6d4c70149" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="1204, 656, 118, 38" FullSelectorArgument="&lt;webctrl parentid='mat-tab-nav-panel-0' tag='SPAN' /&gt;" Guid="bd59930f-01bb-4473-a30a-c7e675865697" SearchSteps="Selector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="9ec45128b2f10b2f6713ab52b3958b49.jpg" xmlns="">0OEvZmz98_EOnZFAAEUIilg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

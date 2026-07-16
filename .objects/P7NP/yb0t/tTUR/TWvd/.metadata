@@ -1,0 +1,13 @@
+﻿{
+  "Name": "SPAN(1)",
+  "Type": "Element",
+  "Id": "TWvdWaAsPUahUFqOSZovMg",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/TWvdWaAsPUahUFqOSZovMg",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-13T16:26:25.5420619Z",
+  "Updated": "2026-07-13T16:26:25.5420619Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="PwVUdRTQSUC-ItkZnfT6Fg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708050961264-02" DesignTimeRectangle="1141, 807, 70, 42" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='mat-option-193' tag='MAT-OPTION' /&gt;" Guid="a162cfd5-292e-4106-b49b-1f63ec25d620" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="8d3b686bbc5dd02ad448b19c70e771bc.jpg" xmlns="">0JosYwzT_JkOIdOW7Ac4kJA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

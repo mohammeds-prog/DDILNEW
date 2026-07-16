@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Coverage",
+  "Type": "Element",
+  "Id": "tuUxUxutA02iSPGr3fNyfg",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/tuUxUxutA02iSPGr3fNyfg",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-13T16:31:59.0452008Z",
+  "Updated": "2026-07-13T16:31:59.0452008Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

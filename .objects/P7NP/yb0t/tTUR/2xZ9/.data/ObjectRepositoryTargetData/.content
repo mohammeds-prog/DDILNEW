@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="BeUg6-2x-06aNDVBkhULnw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708000754031-02" CVScreenId="d2b8c7c6-82b9-4654-bb11-56576baec915" CvTextArea="853, 641, 230, 14" CvTextArgument="Not a Covered Member Benefit" CvType="Text" DesignTimeRectangle="853, 641, 230, 14" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="314d7360-ce02-4386-a15e-d6d33cd2b51f" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="618, 639, 700, 40" FuzzySelectorArgument="&lt;webctrl class='service-code-content' parentid='cdk-accordion-child-60' tag='DIV' type='' aaname='                                                                        ' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Not a Covered Member Benefit' /&gt;" Guid="cf72e6ae-173e-4b92-8a31-94999db41b79" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="aca01155e97852e27a7286df9ffd25f8.jpg" xmlns="">0Ge7Cj0XxhEGRtw1NCbXXaw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>
