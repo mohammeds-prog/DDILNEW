@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugad="clr-namespace:UiPath.GSuite.Activities.Drive;assembly=UiPath.GSuite.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -68,6 +68,14 @@
       <x:String>UiPath.CV</x:String>
       <x:String>UiPath.CV.Activities</x:String>
       <x:String>UiPath.CV.Activities.Interfaces</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive.Enums</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive.Filters</x:String>
+      <x:String>UiPath.GSuite.Activities.Filters</x:String>
+      <x:String>UiPath.GSuite.Drive.Enums</x:String>
+      <x:String>UiPath.GSuite.Drive.Models</x:String>
+      <x:String>UiPath.GSuite.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -145,10 +153,19 @@
       <AssemblyReference>System.Collections.Specialized</AssemblyReference>
       <AssemblyReference>UiPath.CV</AssemblyReference>
       <AssemblyReference>UiPath.CV.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1281,10957" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1299,14816" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="newFilePath" />
+      <Variable x:TypeArguments="x:String" Name="templatepath1" />
+      <Variable x:TypeArguments="x:String" Name="templatepath" />
       <Variable x:TypeArguments="x:String" Name="hist" />
       <Variable x:TypeArguments="x:String" Name="percentagetext" />
       <Variable x:TypeArguments="uwahm:HttpResponseSummary" Name="apiResponse" />
@@ -164,20 +181,27 @@
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="historyCellMap" />
       <Variable x:TypeArguments="sd2:DataTable" Name="lefttable" />
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="coverageCellMap" />
+      <Variable x:TypeArguments="x:Boolean" Name="nohistory" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Provider Portal" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="626,10934" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Provider Portal" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="592,14793" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="624,10739" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="590,14598" sap2010:WorkflowViewState.IdRef="Sequence_1">
             <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="effective" />
+              <Variable x:TypeArguments="x:String" Name="memberid" />
+              <Variable x:TypeArguments="x:String" Name="groupno" />
+              <Variable x:TypeArguments="x:String" Name="groupname" />
+              <Variable x:TypeArguments="x:String" Name="name" />
+              <Variable x:TypeArguments="x:String" Name="downloadspath" />
               <Variable x:TypeArguments="x:String" Name="details" />
               <Variable x:TypeArguments="x:String" Name="variable1" />
             </Sequence.Variables>
@@ -186,30 +210,71 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Dental Benefits Limitat…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="590,194" sap2010:WorkflowViewState.IdRef="NClick_19" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708050961264-02" CVScreenId="35caf18b-3e0f-4c03-b13b-9f0e4d5ed5c0" ContentHash="vXmdJag02UyvG4ZO8fSXDA" CvElementArea="526, 801, 894, 32" CvType="InputBox" DesignTimeRectangle="1406, 802, 24, 24" ElementType="Icon" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-select-4' tag='svg' /&gt;" Guid="6319e20e-b6dc-464d-9cf1-fa23f01f3958" InformativeScreenshot="f27b1e4210ffdb355027a1e0ae2f76a1.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/w1BZCCXKAEqMxEkdUm8I8Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
-                  <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                      <uix:Target DesignTimeRectangle="513, 716, 910, 48" FuzzySelectorArgument="&lt;webctrl class='mat-mdc-tab-links' tag='DIV' type='' aaname=' &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits&amp;#xA;Limitations&amp;#xA;Coverage&amp;#xA;Claims&amp;#xA;Treatment Plans&amp;#xA;Patient History' /&gt;" Guid="44e48c21-5071-4cd1-9858-4150c44918dc" SearchSteps="FuzzySelector" />
-                    </scg:List>
-                  </uix:TargetAnchorable.Anchors>
-                </uix:TargetAnchorable>
-              </uix:NClick.Target>
-            </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select Provider'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="590,194" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708083831371-02" CVScreenId="7ace7f5e-e878-4f63-a74a-033ed0aa7d88" ContentHash="GuQG57quU0yxpdZ9CAKNaQ" CvTextArea="527, 657, 611, 15" CvTextArgument="ILO00019032619-MANAS CHUG-3103 111TH ST STE 131-NAPERVILLE-605640000" CvType="Text" DesignTimeRectangle="513, 644, 910, 42" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='mat-option-5' tag='MAT-OPTION' /&gt;" Guid="2b76b6a6-ea15-49df-9188-aa3c2f2eca23" InformativeScreenshot="164e1a5c47e78bb4b13d87c4856b03b0.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/e4GAvFe3skGtL5N4zGlKug" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
-                  <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                      <uix:Target DesignTimeRectangle="513, 434, 910, 42" FuzzySelectorArgument="&lt;webctrl id='mat-option-0' tag='MAT-OPTION' type='' class='mat-mdc-option mdc-list-item mat-mdc-option-active' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Select Provider' /&gt;" Guid="1a6e438b-1a55-4635-8f06-57422689019b" SearchSteps="FuzzySelector" />
-                    </scg:List>
-                  </uix:TargetAnchorable.Anchors>
-                </uix:TargetAnchorable>
-              </uix:NClick.Target>
-            </uix:NClick>
-            <ui:BuildDataTable DataTable="[infoTable]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="590,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Procedure_x0020_Code&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Frequency_x0020_and_x0020_Percentage&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentCode" sap:VirtualizedContainerService.HintSize="590,3716" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[codesList]">
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_16">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[templatePath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, ".templates", "FULL BOB TEMPLATE.xlsx")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_18">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[templatePath1]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, ".templates")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_17">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[downloadspath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "FULL BOB TEMPLATE.xlsx")]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="556,550" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,439" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Dental Benefits Limitat…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_19" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708050961264-02" CVScreenId="35caf18b-3e0f-4c03-b13b-9f0e4d5ed5c0" ContentHash="vXmdJag02UyvG4ZO8fSXDA" CvElementArea="526, 801, 894, 32" CvType="InputBox" DesignTimeRectangle="1406, 802, 24, 24" ElementType="Icon" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-select-4' tag='svg' /&gt;" Guid="6319e20e-b6dc-464d-9cf1-fa23f01f3958" InformativeScreenshot="f27b1e4210ffdb355027a1e0ae2f76a1.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/w1BZCCXKAEqMxEkdUm8I8Q" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="513, 716, 910, 48" FuzzySelectorArgument="&lt;webctrl class='mat-mdc-tab-links' tag='DIV' type='' aaname=' &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;  &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;&amp;#x9; &amp;#x9;&amp;#x9;' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits&amp;#xA;Limitations&amp;#xA;Coverage&amp;#xA;Claims&amp;#xA;Treatment Plans&amp;#xA;Patient History' /&gt;" Guid="44e48c21-5071-4cd1-9858-4150c44918dc" SearchSteps="FuzzySelector" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Select Provider'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,185" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708083831371-02" CVScreenId="7ace7f5e-e878-4f63-a74a-033ed0aa7d88" ContentHash="GuQG57quU0yxpdZ9CAKNaQ" CvTextArea="527, 657, 611, 15" CvTextArgument="ILO00019032619-MANAS CHUG-3103 111TH ST STE 131-NAPERVILLE-605640000" CvType="Text" DesignTimeRectangle="513, 644, 910, 42" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='mat-option-5' tag='MAT-OPTION' /&gt;" Guid="2b76b6a6-ea15-49df-9188-aa3c2f2eca23" InformativeScreenshot="164e1a5c47e78bb4b13d87c4856b03b0.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/e4GAvFe3skGtL5N4zGlKug" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="513, 434, 910, 42" Guid="1a6e438b-1a55-4635-8f06-57422689019b" SearchSteps="FuzzySelector">
+                              <uix:Target.FuzzySelectorArgument>
+                                <InArgument x:TypeArguments="x:String">
+                                  <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_2">&lt;webctrl id='mat-option-0' tag='MAT-OPTION' type='' class='mat-mdc-option mdc-list-item mat-mdc-option-active' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Select Provider' /&gt;</Literal>
+                                </InArgument>
+                              </uix:Target.FuzzySelectorArgument>
+                            </uix:Target>
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <ui:BuildDataTable DataTable="[infoTable]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="556,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Procedure_x0020_Code&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Frequency_x0020_and_x0020_Percentage&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentCode" sap:VirtualizedContainerService.HintSize="556,3716" sap2010:WorkflowViewState.IdRef="ForEach`1_9" Values="[codesList]">
               <ui:ForEach.Body>
                 <ActivityAction x:TypeArguments="x:String">
                   <ActivityAction.Argument>
@@ -249,7 +314,13 @@
                         <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708013094625-03" CVScreenId="09c729aa-6c0b-4c3a-9224-8813582717ed" ContentHash="UFzVmZZEA0GxqQ59xR-iUA" CvElementArea="1201, 653, 123, 44" CvTextArea="1226, 667, 72, 15" CvTextArgument="SEARCH" CvType="Button" DesignTimeRectangle="1201, 653, 123, 43" ElementVisibilityArgument="Interactive" Guid="9b9ce20c-fa56-47cb-ad25-5b05ad0a1081" InformativeScreenshot="79acccaf43827e41f961340a0e864bce.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/aoDKsd5gPEGaqCB3bzzO3g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
                           <uix:TargetAnchorable.Anchors>
                             <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                              <uix:Target DesignTimeRectangle="1351, 653, 57, 45" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Clear' class='mdc-button__label' parentid='mat-tab-nav-panel-1' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='CLEAR' /&gt;" Guid="9fd82d11-c03c-4ec5-80ec-986f4c45a649" SearchSteps="FuzzySelector" />
+                              <uix:Target DesignTimeRectangle="1351, 653, 57, 45" ElementType="Text" Guid="9fd82d11-c03c-4ec5-80ec-986f4c45a649" SearchSteps="FuzzySelector">
+                                <uix:Target.FuzzySelectorArgument>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_1">&lt;webctrl aaname='Clear' class='mdc-button__label' parentid='mat-tab-nav-panel-1' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='CLEAR' /&gt;</Literal>
+                                  </InArgument>
+                                </uix:Target.FuzzySelectorArgument>
+                              </uix:Target>
                             </scg:List>
                           </uix:TargetAnchorable.Anchors>
                         </uix:TargetAnchorable>
@@ -339,12 +410,17 @@
                                 </uix:NGetText>
                                 <uix:NGetText ContinueOnError="False" DisplayName="Get Text 'Member Frequency LimitaÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,134" sap2010:WorkflowViewState.IdRef="NGetText_13" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[benefittext]" Timeout="5" Version="V5">
                                   <uix:NGetText.Target>
-                                    <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708034739827-03" ContentHash="HPX7qlIfJEa8El3sLNfAzA" DesignTimeRectangle="988, 582, 321, 18" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='cdk-accordion-child-12' tag='SPAN' type='' class='val' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="7fd82cc3-5d75-44c8-931a-3569e09ded89" InformativeScreenshot="6a2d971a81a78102a422c5f00f5a075f.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/p_6cQLJKJ0qIQBpLFfnkKQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                                    <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708034739827-03" ContentHash="HPX7qlIfJEa8El3sLNfAzA" DesignTimeRectangle="988, 582, 321, 18" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='cdk-accordion-child-12' tag='SPAN' type='' class='val' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="7fd82cc3-5d75-44c8-931a-3569e09ded89" InformativeScreenshot="6a2d971a81a78102a422c5f00f5a075f.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/p_6cQLJKJ0qIQBpLFfnkKQ" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                                       <uix:TargetAnchorable.Anchors>
                                         <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                                           <uix:Target DesignTimeRectangle="988, 562, 321, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Member Frequency Limitation ' parentid='cdk-accordion-child-12' tag='LABEL' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Member Frequency Limitation' /&gt;" Guid="46871ff3-0e40-452e-9482-c88f5186ea2b" SearchSteps="FuzzySelector" />
                                         </scg:List>
                                       </uix:TargetAnchorable.Anchors>
+                                      <uix:TargetAnchorable.ScopeSelectorArgument>
+                                        <InArgument x:TypeArguments="x:String">
+                                          <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_3">&lt;html app='chrome.exe' title='Provider Portal' /&gt;</Literal>
+                                        </InArgument>
+                                      </uix:TargetAnchorable.ScopeSelectorArgument>
                                     </uix:TargetAnchorable>
                                   </uix:NGetText.Target>
                                 </uix:NGetText>
@@ -403,7 +479,18 @@
                 </ActivityAction>
               </ui:ForEach.Body>
             </ui:ForEach>
-            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="524,201" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="556,201" sap2010:WorkflowViewState.IdRef="CommentOut_4">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="556,201" sap2010:WorkflowViewState.IdRef="CommentOut_1">
               <ui:CommentOut.Body>
                 <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_23">
                   <sap:WorkflowViewStateService.ViewState>
@@ -414,7 +501,7 @@
                 </Sequence>
               </ui:CommentOut.Body>
             </ui:CommentOut>
-            <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Table Data 'TABLE'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0' IsDeleted='true'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Benefit Classes' ReferenceIdx='1' Name='Benefit Classes'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Copay' ReferenceIdx='2' Name='Copay'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Deductible Waived' ReferenceIdx='3' Name='Deductible Waived'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Waiting Period' ReferenceIdx='4' Name='Waiting Period'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Eligible for Benefit Class' ReferenceIdx='5' Name='Eligible for Benefit Class'&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xD;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xD;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xD;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xD;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xD;&#xA;&#x9;&lt;/Column&gt;&#xD;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' /&gt;&lt;column name='Benefit Classes' attr='fulltext' /&gt;&lt;column name='Copay' attr='fulltext' /&gt;&lt;column name='Deductible Waived' attr='fulltext' /&gt;&lt;column name='Waiting Period' attr='fulltext' /&gt;&lt;column name='Eligible for Benefit Class' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[lefttable]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_3" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+            <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Table Data 'TABLE'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='Column-0' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Benefit Classes' ReferenceIdx='1' Name='Benefit Classes'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Copay' ReferenceIdx='2' Name='Copay'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Deductible Waived' ReferenceIdx='3' Name='Deductible Waived'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Waiting Period' ReferenceIdx='4' Name='Waiting Period'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Eligible for Benefit Class' ReferenceIdx='5' Name='Eligible for Benefit Class'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Column-0' attr='fulltext' /&gt;&lt;column name='Benefit Classes' attr='fulltext' /&gt;&lt;column name='Copay' attr='fulltext' /&gt;&lt;column name='Deductible Waived' attr='fulltext' /&gt;&lt;column name='Waiting Period' attr='fulltext' /&gt;&lt;column name='Eligible for Benefit Class' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[lefttable]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_3" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
               <uix:NExtractDataGeneric.Target>
                 <uix:TargetAnchorable BrowserURL="https://app.deltadentalil.com/provider/find-a-patient/coverage/6708094249218-01" ContentHash="AgfxL1dyt0ypGOnHA5HMFw" DesignTimeRectangle="513, 348, 910, 670" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;" Guid="9fe13d9e-5608-4b89-ab0e-e10724812c5c" InformativeScreenshot="f4a4bf70f6149afaffc16aadc388afdb.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/iTOqm2P4M02VFYYoiQimkA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
               </uix:NExtractDataGeneric.Target>
@@ -424,13 +511,13 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </uix:NExtractDataGeneric>
-            <ui:InvokeCode ContinueOnError="{x:Null}" Code="coverageCellMap = New Dictionary(Of String, String)&#xA;&#xA;If lefttable IsNot Nothing AndAlso lefttable.Rows.Count &gt; 0 Then&#xA;&#xA;    ' Benefit Class -&gt; (DED Applied Cell, Percentage Cell)&#xA;    Dim benefitMap As New Dictionary(Of String, Tuple(Of String, String))&#xA;&#xA;    benefitMap(&quot;Diagnostic &amp; Preventive Services&quot;) = Tuple.Create(&quot;B24&quot;, &quot;C24&quot;)&#xA;    benefitMap(&quot;Restorative Services excl Resin Comp&quot;) = Tuple.Create(&quot;B25&quot;, &quot;C25&quot;)&#xA;    benefitMap(&quot;Endodontic Services&quot;) = Tuple.Create(&quot;B26&quot;, &quot;C26&quot;)&#xA;    benefitMap(&quot;Non-Surgical Periodontics Services&quot;) = Tuple.Create(&quot;B27&quot;, &quot;C27&quot;)&#xA;    benefitMap(&quot;Simple Extraction Services&quot;) = Tuple.Create(&quot;B28&quot;, &quot;C28&quot;)&#xA;    benefitMap(&quot;Crown Services&quot;) = Tuple.Create(&quot;B29&quot;, &quot;C29&quot;)&#xA;    benefitMap(&quot;Orthodontic Services&quot;) = Tuple.Create(&quot;B30&quot;, &quot;C30&quot;)&#xA;&#xA;    For Each row As DataRow In lefttable.Rows&#xA;&#xA;        Dim benefit As String = row(&quot;Benefit Classes&quot;).ToString.Trim()&#xA;        Dim copay As String = row(&quot;Copay&quot;).ToString.Trim()&#xA;        Dim deductible As String = row(&quot;Deductible Waived&quot;).ToString.Trim()&#xA;&#xA;        Dim dedApplied As String&#xA;&#xA;        If deductible.Equals(&quot;Yes&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;            dedApplied = &quot;No&quot;&#xA;        ElseIf deductible.Equals(&quot;No&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;            dedApplied = &quot;Yes&quot;&#xA;        Else&#xA;            dedApplied = deductible&#xA;        End If&#xA;&#xA;        For Each kvp In benefitMap&#xA;&#xA;            If benefit.IndexOf(kvp.Key, StringComparison.OrdinalIgnoreCase) &gt;= 0 Then&#xA;&#xA;                coverageCellMap(kvp.Value.Item1) = dedApplied&#xA;                coverageCellMap(kvp.Value.Item2) = copay&#xA;&#xA;                Exit For&#xA;&#xA;            End If&#xA;&#xA;        Next&#xA;&#xA;    Next&#xA;&#xA;End If" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="524,403" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="coverageCellMap = New Dictionary(Of String, String)&#xA;&#xA;If lefttable IsNot Nothing AndAlso lefttable.Rows.Count &gt; 0 Then&#xA;&#xA;    ' Benefit Class -&gt; (DED Applied Cell, Percentage Cell)&#xA;    Dim benefitMap As New Dictionary(Of String, Tuple(Of String, String))&#xA;&#xA;    benefitMap(&quot;Diagnostic &amp; Preventive Services&quot;) = Tuple.Create(&quot;B24&quot;, &quot;C24&quot;)&#xA;    benefitMap(&quot;Restorative Services excl Resin Comp&quot;) = Tuple.Create(&quot;B25&quot;, &quot;C25&quot;)&#xA;    benefitMap(&quot;Endodontic Services&quot;) = Tuple.Create(&quot;B26&quot;, &quot;C26&quot;)&#xA;    benefitMap(&quot;Non-Surgical Periodontics Services&quot;) = Tuple.Create(&quot;B27&quot;, &quot;C27&quot;)&#xA;    benefitMap(&quot;Simple Extraction Services&quot;) = Tuple.Create(&quot;B28&quot;, &quot;C28&quot;)&#xA;    benefitMap(&quot;Crown Services&quot;) = Tuple.Create(&quot;B29&quot;, &quot;C29&quot;)&#xA;    benefitMap(&quot;Orthodontic Services&quot;) = Tuple.Create(&quot;B30&quot;, &quot;C30&quot;)&#xA;&#xA;    For Each row As DataRow In lefttable.Rows&#xA;&#xA;        Dim benefit As String = row(&quot;Benefit Classes&quot;).ToString.Trim()&#xA;        Dim copay As String = row(&quot;Copay&quot;).ToString.Trim()&#xA;        Dim deductible As String = row(&quot;Deductible Waived&quot;).ToString.Trim()&#xA;&#xA;        Dim dedApplied As String&#xA;&#xA;        If deductible.Equals(&quot;Yes&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;            dedApplied = &quot;No&quot;&#xA;        ElseIf deductible.Equals(&quot;No&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;            dedApplied = &quot;Yes&quot;&#xA;        Else&#xA;            dedApplied = deductible&#xA;        End If&#xA;&#xA;        For Each kvp In benefitMap&#xA;&#xA;            If benefit.IndexOf(kvp.Key, StringComparison.OrdinalIgnoreCase) &gt;= 0 Then&#xA;&#xA;                coverageCellMap(kvp.Value.Item1) = dedApplied&#xA;                coverageCellMap(kvp.Value.Item2) = copay&#xA;&#xA;                Exit For&#xA;&#xA;            End If&#xA;&#xA;        Next&#xA;&#xA;    Next&#xA;&#xA;End If" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="556,403" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
               <ui:InvokeCode.Arguments>
                 <InArgument x:TypeArguments="sd2:DataTable" x:Key="lefttable">[lefttable]</InArgument>
                 <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="coverageCellMap">[coverageCellMap]</OutArgument>
               </ui:InvokeCode.Arguments>
             </ui:InvokeCode>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Treatment Plans'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,194" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Treatment Plans'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,194" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708000691171-04" CVScreenId="f0f28ec6-1d9c-4ee3-b124-e2904d5e0bd4" ContentHash="FVoBug9VgEaQ0_2xZ9apdQ" CvTextArea="1243, 331, 120, 18" CvTextArgument="Patient History" CvType="Text" DesignTimeRectangle="1243, 331, 120, 18" ElementVisibilityArgument="Interactive" Guid="8f4ef558-e7b1-420f-aeaa-a073d6673524" InformativeScreenshot="283b9aeb2935e4778b46424ec8f1cfb6.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/n_7uU9S5ok2tdS6ZKiiHlA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
@@ -441,87 +528,147 @@
                 </uix:TargetAnchorable>
               </uix:NClick.Target>
             </uix:NClick>
-            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,315" sap2010:WorkflowViewState.IdRef="NMouseScroll_2" InteractionMode="HardwareEvents" MovementUnits="2" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NMouseScroll.SearchedElement>
-                <uix:SearchedElement>
-                  <uix:SearchedElement.InUiElement>
-                    <InArgument x:TypeArguments="ui:UiElement" />
-                  </uix:SearchedElement.InUiElement>
-                  <uix:SearchedElement.OutUiElement>
-                    <OutArgument x:TypeArguments="ui:UiElement" />
-                  </uix:SearchedElement.OutUiElement>
-                  <uix:SearchedElement.Target>
-                    <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708050961264-02" CVScreenId="e1c172cb-663b-4756-b5c8-d4ec198e411f" ContentHash="31o2pXNBXE2OLveVkFzUxQ" CvTextArea="1017, 894, 117, 16" CvTextArgument="Items per page:" CvType="Text" DesignTimeRectangle="1017, 893, 117, 17" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="aa40db25-b664-44ee-a744-71680c52bbd8" InformativeScreenshot="3174831f562d71ce68ba24c49b1d56db.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/rsrJQ_JytUyw4LpnitulGA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
-                      <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                          <uix:Target DesignTimeRectangle="537, 433, 121, 15" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__content' parentid='mat-tab-link-27' tag='SPAN' type='' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits' /&gt;" Guid="187b2889-f682-4917-9b36-41f7a4f3590d" SearchSteps="FuzzySelector" />
-                        </scg:List>
-                      </uix:TargetAnchorable.Anchors>
-                    </uix:TargetAnchorable>
-                  </uix:SearchedElement.Target>
-                  <uix:SearchedElement.Timeout>
-                    <InArgument x:TypeArguments="x:Double" />
-                  </uix:SearchedElement.Timeout>
-                </uix:SearchedElement>
-              </uix:NMouseScroll.SearchedElement>
-            </uix:NMouseScroll>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Items per page'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,194" sap2010:WorkflowViewState.IdRef="NClick_20" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708069250138-01" CVScreenId="152f7a30-8398-4ab0-8c33-ec1955d3b99a" ContentHash="FtzwCTkuR0-uk3TbXoT_mg" CvElementArea="1145, 389, 62, 28" CvType="InputBox" DesignTimeRectangle="1147, 390, 56, 24" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-select-2' tag='DIV' /&gt;" Guid="8ec42636-4215-4a3d-97d3-e398a8560da6" InformativeScreenshot="3e99fc141e87d108c3bd129f83d9cf4d.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/2Bsx24mPyU2_qFqAkwlhAQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+            <uix:NCheckState DisplayName="Check App State 'No history found.'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="556,2186" sap2010:WorkflowViewState.IdRef="NCheckState_6" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Timeout="10" Version="V5">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_21">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[nohistory]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,1615" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,315" sap2010:WorkflowViewState.IdRef="NMouseScroll_2" InteractionMode="HardwareEvents" MovementUnits="2" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NMouseScroll.SearchedElement>
+                      <uix:SearchedElement>
+                        <uix:SearchedElement.InUiElement>
+                          <InArgument x:TypeArguments="ui:UiElement" />
+                        </uix:SearchedElement.InUiElement>
+                        <uix:SearchedElement.OutUiElement>
+                          <OutArgument x:TypeArguments="ui:UiElement" />
+                        </uix:SearchedElement.OutUiElement>
+                        <uix:SearchedElement.Target>
+                          <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708050961264-02" CVScreenId="e1c172cb-663b-4756-b5c8-d4ec198e411f" ContentHash="31o2pXNBXE2OLveVkFzUxQ" CvTextArea="1017, 894, 117, 16" CvTextArgument="Items per page:" CvType="Text" DesignTimeRectangle="1017, 893, 117, 17" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="aa40db25-b664-44ee-a744-71680c52bbd8" InformativeScreenshot="3174831f562d71ce68ba24c49b1d56db.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/rsrJQ_JytUyw4LpnitulGA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target DesignTimeRectangle="537, 433, 121, 15" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__content' parentid='mat-tab-link-27' tag='SPAN' type='' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits' /&gt;" Guid="187b2889-f682-4917-9b36-41f7a4f3590d" SearchSteps="FuzzySelector" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                          </uix:TargetAnchorable>
+                        </uix:SearchedElement.Target>
+                        <uix:SearchedElement.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:SearchedElement.Timeout>
+                      </uix:SearchedElement>
+                    </uix:NMouseScroll.SearchedElement>
+                  </uix:NMouseScroll>
+                  <uix:NClick ActivateBefore="True" ContinueOnError="True" DisplayName="Click 'Items per page'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_20" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NClick.ClickType>
+                      <InArgument x:TypeArguments="uix:NClickType">
+                        <Literal x:TypeArguments="uix:NClickType" sap2010:WorkflowViewState.IdRef="Literal`1_2" />
+                      </InArgument>
+                    </uix:NClick.ClickType>
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708069250138-01" CVScreenId="152f7a30-8398-4ab0-8c33-ec1955d3b99a" ContentHash="FtzwCTkuR0-uk3TbXoT_mg" CvElementArea="1145, 389, 62, 28" CvType="InputBox" DesignTimeRectangle="1147, 390, 56, 24" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-select-2' tag='DIV' /&gt;" Guid="8ec42636-4215-4a3d-97d3-e398a8560da6" InformativeScreenshot="3e99fc141e87d108c3bd129f83d9cf4d.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/2Bsx24mPyU2_qFqAkwlhAQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="1024, 391, 115, 20" ElementType="Text" Guid="0891bb85-88da-4f96-8181-a5ac5ac1532e" SearchSteps="FuzzySelector">
+                              <uix:Target.FuzzySelectorArgument>
+                                <InArgument x:TypeArguments="x:String">
+                                  <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_2">&lt;webctrl id='mat-paginator-page-size-label-1' tag='DIV' type='' class='mat-mdc-paginator-page-size-label' aaname=' Items per page: ' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Items per page:' /&gt;</Literal>
+                                </InArgument>
+                              </uix:Target.FuzzySelectorArgument>
+                            </uix:Target>
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click '100(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,194" sap2010:WorkflowViewState.IdRef="NClick_21" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708069250138-01" CVScreenId="70a73e0b-84dc-4f7a-8013-22bcd43b6273" ContentHash="BSFtFbxEfE-p51A_IOSV9Q" CvTextArea="1160, 553, 31, 15" CvTextArgument="100" CvType="Text" DesignTimeRectangle="1163, 551, 27, 21" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-option-100' tag='SPAN' /&gt;" Guid="3238b86a-c824-4a20-b83d-dbad622ca192" InformativeScreenshot="49d8d185a62b1760154cff549eee0792.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/VUd3Tn4nlU2MXRI6_m-Guw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="1147, 499, 70, 42" FuzzySelectorArgument="&lt;webctrl id='mat-option-99' tag='MAT-OPTION' type='' class='mat-mdc-option mdc-list-item' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='25' /&gt;" Guid="403de0aa-1950-43a4-9523-48a65375fc4f" SearchSteps="FuzzySelector" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <uix:NMouseScroll KeyModifiers="{x:Null}" ContinueOnError="True" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,315" sap2010:WorkflowViewState.IdRef="NMouseScroll_3" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NMouseScroll.SearchedElement>
+                      <uix:SearchedElement>
+                        <uix:SearchedElement.InUiElement>
+                          <InArgument x:TypeArguments="ui:UiElement" />
+                        </uix:SearchedElement.InUiElement>
+                        <uix:SearchedElement.OutUiElement>
+                          <OutArgument x:TypeArguments="ui:UiElement" />
+                        </uix:SearchedElement.OutUiElement>
+                        <uix:SearchedElement.Target>
+                          <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708050961264-02" CVScreenId="e1c172cb-663b-4756-b5c8-d4ec198e411f" ContentHash="31o2pXNBXE2OLveVkFzUxQ" CvTextArea="1017, 894, 117, 16" CvType="Text" DesignTimeRectangle="1017, 893, 117, 17" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="aa40db25-b664-44ee-a744-71680c52bbd8" InformativeScreenshot="3174831f562d71ce68ba24c49b1d56db.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/rsrJQ_JytUyw4LpnitulGA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target DesignTimeRectangle="537, 433, 121, 15" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__content' parentid='mat-tab-link-27' tag='SPAN' type='' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits' /&gt;" Guid="187b2889-f682-4917-9b36-41f7a4f3590d" SearchSteps="FuzzySelector" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                            <uix:TargetAnchorable.CvTextArgument>
+                              <InArgument x:TypeArguments="x:String">
+                                <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_1">Items per page:</Literal>
+                              </InArgument>
+                            </uix:TargetAnchorable.CvTextArgument>
+                          </uix:TargetAnchorable>
+                        </uix:SearchedElement.Target>
+                        <uix:SearchedElement.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:SearchedElement.Timeout>
+                      </uix:SearchedElement>
+                    </uix:NMouseScroll.SearchedElement>
+                  </uix:NMouseScroll>
+                  <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Table Data 'MAT-TABLE'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='DOS'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Procedure_Desc'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column3' Name='Tooth'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column4' Name='Surface'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column5' Name='Area'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='2' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='3' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column3' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='4' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column4' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='5' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column5' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='6' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[history_table]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NExtractDataGeneric.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app.deltadentalil.com/provider/find-a-patient/history/6708000691171-04" ContentHash="U3akhoyoUEGezoef2WXYpg" DesignTimeRectangle="513, 362, 910, 870" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='MAT-TABLE' /&gt;" Guid="acd80670-6b46-4210-950f-13a58d8a9048" InformativeScreenshot="311855503924ccd5e9564b9340c04408.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/ikVntTxQLUyuHkDso1CmBw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+                    </uix:NExtractDataGeneric.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:String x:Key="bbbffa17-1024-47ac-a79a-41b860f664d0">Share</x:String>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </uix:NExtractDataGeneric>
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim cellMap As New Dictionary(Of String, String)&#xA;Dim additionalComments As New List(Of String)&#xA;&#xA;' Define category mappings: category name -&gt; cell + list of CDT codes&#xA;Dim categories As New Dictionary(Of String, Tuple(Of String, List(Of String)))&#xA;&#xA;categories(&quot;Exams&quot;) = Tuple.Create(&quot;B39&quot;, New List(Of String)({&quot;D0120&quot;, &quot;D0140&quot;, &quot;D0150&quot;}))&#xA;categories(&quot;Prophy&quot;) = Tuple.Create(&quot;B40&quot;, New List(Of String)({&quot;D1110&quot;, &quot;D1120&quot;}))&#xA;categories(&quot;Bitewings&quot;) = Tuple.Create(&quot;B41&quot;, New List(Of String)({&quot;D0272&quot;, &quot;D0274&quot;, &quot;D0277&quot;}))&#xA;categories(&quot;FMX_Pano&quot;) = Tuple.Create(&quot;B42&quot;, New List(Of String)({&quot;D0210&quot;, &quot;D0330&quot;}))&#xA;categories(&quot;Sealants&quot;) = Tuple.Create(&quot;B43&quot;, New List(Of String)({&quot;D1351&quot;}))&#xA;categories(&quot;Fluoride&quot;) = Tuple.Create(&quot;B44&quot;, New List(Of String)({&quot;D1206&quot;, &quot;D1208&quot;}))&#xA;categories(&quot;ScalingRootPlaning&quot;) = Tuple.Create(&quot;B45&quot;, New List(Of String)({&quot;D4341&quot;, &quot;D4342&quot;, &quot;D4346&quot;, &quot;D4355&quot;}))&#xA;&#xA;' Initialize category entries&#xA;For Each cat In categories.Keys&#xA;    cellMap(categories(cat).Item1) = &quot;&quot;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;===== START HISTORY PROCESSING =====&quot;)&#xA;Console.WriteLine(&quot;History Rows = &quot; &amp; historyData.Rows.Count)&#xA;&#xA;' Process each history row&#xA;For Each row As DataRow In historyData.Rows&#xA;&#xA;    Dim code As String = row(&quot;Code&quot;).ToString().Trim().ToUpper()&#xA;    Dim dos As String = If(row.IsNull(&quot;DOS&quot;), &quot;&quot;, row(&quot;DOS&quot;).ToString().Trim())&#xA;    Dim tooth As String = If(row.IsNull(&quot;Tooth&quot;), &quot;&quot;, row(&quot;Tooth&quot;).ToString().Trim())&#xA;    Dim area As String = If(row.IsNull(&quot;Area&quot;), &quot;&quot;, row(&quot;Area&quot;).ToString().Trim())&#xA;    Dim surface As String = If(row.IsNull(&quot;Surface&quot;), &quot;&quot;, row(&quot;Surface&quot;).ToString().Trim())&#xA;&#xA;    Console.WriteLine(&quot;&quot;)&#xA;    Console.WriteLine(&quot;Processing Code: &quot; &amp; code)&#xA;&#xA;    ' Build detail string&#xA;    Dim detailParts As New List(Of String)&#xA;&#xA;    If Not String.IsNullOrEmpty(tooth) Then detailParts.Add(&quot;Tooth: &quot; &amp; tooth)&#xA;    If Not String.IsNullOrEmpty(dos) Then detailParts.Add(dos)&#xA;    If Not String.IsNullOrEmpty(area) Then detailParts.Add(&quot;Area: &quot; &amp; area)&#xA;    If Not String.IsNullOrEmpty(surface) Then detailParts.Add(&quot;Surface: &quot; &amp; surface)&#xA;&#xA;    Dim detailString As String = String.Join(&quot;, &quot;, detailParts)&#xA;&#xA;    Console.WriteLine(&quot;Detail = &quot; &amp; detailString)&#xA;&#xA;    Dim matched As Boolean = False&#xA;&#xA;    ' Search categories&#xA;    For Each cat In categories.Keys&#xA;&#xA;        If categories(cat).Item2.Contains(code) Then&#xA;&#xA;            Dim cell As String = categories(cat).Item1&#xA;&#xA;            Console.WriteLine(&quot;Matched Category: &quot; &amp; cat &amp; &quot; -&gt; &quot; &amp; cell)&#xA;&#xA;            If String.IsNullOrEmpty(cellMap(cell)) Then&#xA;                cellMap(cell) = code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            Else&#xA;                cellMap(cell) &amp;= &quot;; &quot; &amp; code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            End If&#xA;&#xA;            matched = True&#xA;            Exit For&#xA;&#xA;        End If&#xA;&#xA;    Next&#xA;&#xA;    ' Not matched&#xA;    If Not matched Then&#xA;&#xA;        Dim comment As String = code&#xA;        If detailString &lt;&gt; &quot;&quot; Then&#xA;            comment &amp;= &quot; - &quot; &amp; detailString&#xA;        End If&#xA;&#xA;        Console.WriteLine(&quot;Added to Additional Comments:&quot;)&#xA;        Console.WriteLine(comment)&#xA;&#xA;        additionalComments.Add(comment)&#xA;&#xA;    End If&#xA;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== SUMMARY =====&quot;)&#xA;Console.WriteLine(&quot;Additional Comments Count = &quot; &amp; additionalComments.Count)&#xA;&#xA;For Each c As String In additionalComments&#xA;    Console.WriteLine(c)&#xA;Next&#xA;&#xA;If additionalComments.Count &gt; 0 Then&#xA;    cellMap(&quot;B46&quot;) = String.Join(&quot;; &quot;, additionalComments)&#xA;Else&#xA;    cellMap(&quot;B46&quot;) = &quot;No additional history&quot;&#xA;End If&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== CELL MAP =====&quot;)&#xA;&#xA;For Each kvp In cellMap&#xA;    Console.WriteLine(kvp.Key &amp; &quot; = &quot; &amp; kvp.Value)&#xA;Next&#xA;&#xA;historyCellMap = cellMap" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,394" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+                    <ui:InvokeCode.Arguments>
+                      <InArgument x:TypeArguments="sd2:DataTable" x:Key="historyData">[history_table]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="detailsText">[details]</InArgument>
+                      <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="historyCellMap">[historyCellMap]</OutArgument>
+                    </ui:InvokeCode.Arguments>
+                  </ui:InvokeCode>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708090806758-01" CVScreenId="71f7ef80-151c-4382-a8c7-40cd822aec6f" ContentHash="iZBLRqPG70av03pQ4KK6cg" CvTextArea="903, 674, 131, 15" CvTextArgument="No history found." CvType="Text" DesignTimeRectangle="513, 662, 910, 30" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;No history found. &amp;#x9;&amp;#x9;&amp;#x9;' parentid='mat-tab-nav-panel-0' tag='DIV' /&gt;" Guid="7099d401-33d0-4d87-8c62-42d71afb57f4" InformativeScreenshot="f7f4e7dcab16714db41212dd42cb060f.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/8iy29K67q0Wl86h1FhLlQw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
                     <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                      <uix:Target DesignTimeRectangle="1024, 391, 115, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='mat-paginator-page-size-label-1' tag='DIV' type='' class='mat-mdc-paginator-page-size-label' aaname=' Items per page: ' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Items per page:' /&gt;" Guid="0891bb85-88da-4f96-8181-a5ac5ac1532e" SearchSteps="FuzzySelector" />
+                      <uix:Target DesignTimeRectangle="1221, 516, 165, 48" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='mat-tab-link-11' tag='A' type='' class='mdc-tab mat-mdc-tab-link mat-focus-indicator mdc-tab--active mdc-tab-indicator--active' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Patient History &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Patient History' /&gt;" Guid="faa0457c-4f09-4e2e-a2a6-8b113fecdb89" SearchSteps="FuzzySelector" />
                     </scg:List>
                   </uix:TargetAnchorable.Anchors>
                 </uix:TargetAnchorable>
-              </uix:NClick.Target>
-            </uix:NClick>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click '100(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,194" sap2010:WorkflowViewState.IdRef="NClick_21" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NClick.Target>
-                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708069250138-01" CVScreenId="70a73e0b-84dc-4f7a-8013-22bcd43b6273" ContentHash="BSFtFbxEfE-p51A_IOSV9Q" CvTextArea="1160, 553, 31, 15" CvTextArgument="100" CvType="Text" DesignTimeRectangle="1163, 551, 27, 21" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-option-100' tag='SPAN' /&gt;" Guid="3238b86a-c824-4a20-b83d-dbad622ca192" InformativeScreenshot="49d8d185a62b1760154cff549eee0792.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/VUd3Tn4nlU2MXRI6_m-Guw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
-                  <uix:TargetAnchorable.Anchors>
-                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                      <uix:Target DesignTimeRectangle="1147, 499, 70, 42" FuzzySelectorArgument="&lt;webctrl id='mat-option-99' tag='MAT-OPTION' type='' class='mat-mdc-option mdc-list-item' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='25' /&gt;" Guid="403de0aa-1950-43a4-9523-48a65375fc4f" SearchSteps="FuzzySelector" />
-                    </scg:List>
-                  </uix:TargetAnchorable.Anchors>
-                </uix:TargetAnchorable>
-              </uix:NClick.Target>
-            </uix:NClick>
-            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,315" sap2010:WorkflowViewState.IdRef="NMouseScroll_3" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NMouseScroll.SearchedElement>
-                <uix:SearchedElement>
-                  <uix:SearchedElement.InUiElement>
-                    <InArgument x:TypeArguments="ui:UiElement" />
-                  </uix:SearchedElement.InUiElement>
-                  <uix:SearchedElement.OutUiElement>
-                    <OutArgument x:TypeArguments="ui:UiElement" />
-                  </uix:SearchedElement.OutUiElement>
-                  <uix:SearchedElement.Target>
-                    <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708050961264-02" CVScreenId="e1c172cb-663b-4756-b5c8-d4ec198e411f" ContentHash="31o2pXNBXE2OLveVkFzUxQ" CvTextArea="1017, 894, 117, 16" CvTextArgument="Items per page:" CvType="Text" DesignTimeRectangle="1017, 893, 117, 17" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="aa40db25-b664-44ee-a744-71680c52bbd8" InformativeScreenshot="3174831f562d71ce68ba24c49b1d56db.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/rsrJQ_JytUyw4LpnitulGA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
-                      <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
-                          <uix:Target DesignTimeRectangle="537, 433, 121, 15" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__content' parentid='mat-tab-link-27' tag='SPAN' type='' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits' /&gt;" Guid="187b2889-f682-4917-9b36-41f7a4f3590d" SearchSteps="FuzzySelector" />
-                        </scg:List>
-                      </uix:TargetAnchorable.Anchors>
-                    </uix:TargetAnchorable>
-                  </uix:SearchedElement.Target>
-                  <uix:SearchedElement.Timeout>
-                    <InArgument x:TypeArguments="x:Double" />
-                  </uix:SearchedElement.Timeout>
-                </uix:SearchedElement>
-              </uix:NMouseScroll.SearchedElement>
-            </uix:NMouseScroll>
-            <uix:NExtractDataGeneric x:TypeArguments="sd2:DataTable" ContinueOnError="True" DisplayName="Extract Table Data 'MAT-TABLE'" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='DOS'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Code'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Procedure_Desc'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column3' Name='Tooth'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column4' Name='Surface'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column5' Name='Area'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='2' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='3' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column3' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='4' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column4' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='5' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column5' attr='fulltext'&gt;&lt;webctrl tag='mat-row' /&gt;&lt;webctrl tag='mat-cell' idx='6' /&gt;&lt;/column&gt;&lt;/extract&gt;" ExtractedData="[history_table]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,143" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
-              <uix:NExtractDataGeneric.Target>
-                <uix:TargetAnchorable BrowserURL="https://app.deltadentalil.com/provider/find-a-patient/history/6708000691171-04" ContentHash="U3akhoyoUEGezoef2WXYpg" DesignTimeRectangle="513, 362, 910, 870" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='MAT-TABLE' /&gt;" Guid="acd80670-6b46-4210-950f-13a58d8a9048" InformativeScreenshot="311855503924ccd5e9564b9340c04408.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/ikVntTxQLUyuHkDso1CmBw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
-              </uix:NExtractDataGeneric.Target>
-              <sap:WorkflowViewStateService.ViewState>
-                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:String x:Key="bbbffa17-1024-47ac-a79a-41b860f664d0">Share</x:String>
-                </scg:Dictionary>
-              </sap:WorkflowViewStateService.ViewState>
-            </uix:NExtractDataGeneric>
-            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="[UiPath.UIAutomationNext.Enums.NScrollDirection.Up]" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,315" sap2010:WorkflowViewState.IdRef="NMouseScroll_4" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <uix:NMouseScroll KeyModifiers="{x:Null}" ContinueOnError="True" Direction="[UiPath.UIAutomationNext.Enums.NScrollDirection.Up]" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,315" sap2010:WorkflowViewState.IdRef="NMouseScroll_4" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
               <uix:NMouseScroll.SearchedElement>
                 <uix:SearchedElement>
                   <uix:SearchedElement.InUiElement>
@@ -533,7 +680,7 @@
                   <uix:SearchedElement.Target>
                     <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708000529739-01" CVScreenId="74e358c5-4614-46f4-bd6a-12444e65932a" ContentHash="JnKLvjmudE6iWufdpahzng" CvElementArea="683, 497, 135, 38" CvTextArea="706, 508, 88, 16" CvTextArgument="Limitations" CvType="Button" DesignTimeRectangle="682, 498, 135, 39" ElementType="Text" ElementVisibilityArgument="Interactive" Guid="e1d911a3-28ec-4e3f-a7b6-84eaea98ad04" InformativeScreenshot="f6f77ff30b0dfae00e869c37a1355db0.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/EWfdYjvjeESqkxVFR7Oxcg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
                       <uix:TargetAnchorable.Anchors>
-                        <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
                           <uix:Target DesignTimeRectangle="537, 510, 121, 15" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__content' parentid='mat-tab-link-0' tag='SPAN' type='' aaname='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Dental Benefits' /&gt;" Guid="d52bb064-d971-4cd9-a79b-a9498753aabe" SearchSteps="FuzzySelector" />
                         </scg:List>
                       </uix:TargetAnchorable.Anchors>
@@ -545,7 +692,7 @@
                 </uix:SearchedElement>
               </uix:NMouseScroll.SearchedElement>
             </uix:NMouseScroll>
-            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Limitations'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="524,194" sap2010:WorkflowViewState.IdRef="NClick_15" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Limitations'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,194" sap2010:WorkflowViewState.IdRef="NClick_15" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
               <uix:NClick.Target>
                 <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708000691171-04" CVScreenId="a60f4f87-67e8-4678-a848-bd08ee313ac2" ContentHash="MSoZrL5D80-5KXCRt7xOcA" CvTextArea="536, 431, 122, 16" CvTextArgument="Dental Benefits" CvType="Text" DesignTimeRectangle="536, 431, 122, 16" ElementVisibilityArgument="Interactive" Guid="7663dca2-2e33-4f4f-af6f-bd83608ff1cd" InformativeScreenshot="f993be3b0fb20d64d285acaca4420c3e.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/1KINpCnZ8k-Eg1iyC0OaFQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
                   <uix:TargetAnchorable.Anchors>
@@ -556,8 +703,53 @@
                 </uix:TargetAnchorable>
               </uix:NClick.Target>
             </uix:NClick>
-            <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="524,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
-            <ui:GetValue ContinueOnError="True" DisplayName="Get Text 'DIV'" sap:VirtualizedContainerService.HintSize="524,139" sap2010:WorkflowViewState.IdRef="GetValue_1">
+            <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="556,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
+            <uix:NGetText DisplayName="Get Text 'Name'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,143" sap2010:WorkflowViewState.IdRef="NGetText_16" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[name]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708096560208-02" ContentHash="JMtR1AsDFUudj91v26GLLg" DesignTimeRectangle="798, 575, 280, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='mat-tab-nav-panel-1' tag='SPAN' type='' class='table-info--value bold' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="0d63d0fb-5fa8-4674-88a1-11ce566f2d95" InformativeScreenshot="8dbabd6d4e2db43987b8bde8af6e1aef.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/9Cys_bJMbkWzIWTnKP_how" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="513, 575, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl parentid='mat-tab-nav-panel-1' tag='SPAN' type='' class='table-info--label' aaname='Name:' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Name:' /&gt;" Guid="3615d386-2705-4399-9c56-1fac87c6fb8e" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uix:NGetText ContinueOnError="True" DisplayName="Get Text 'Relationship'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,143" sap2010:WorkflowViewState.IdRef="NGetText_17" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[groupname]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708014895074-01" CVScreenId="6a41353a-1ca2-4f62-9695-8c2793c0c89e" ContentHash="rfl-gwQ4SEKLYUIGfJ8R4Q" CvType="AnyWordGroup" DesignTimeRectangle="798, 508, 280, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='table-info--value' parentid='mat-tab-nav-panel-0' tag='SPAN' /&gt;" Guid="2717d230-6b80-4b74-b8b1-319811ff772a" InformativeScreenshot="7bcdb60013b52ea2826805e83035f4f9.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/q4tIRp63SEOOlUk12-QMGw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="2">
+                      <uix:Target DesignTimeRectangle="513, 478, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Relationship:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='Relationship:' /&gt;" Guid="02294a9a-1877-43be-a113-834191e94a61" SearchSteps="FuzzySelector" />
+                      <uix:Target DesignTimeRectangle="513, 508, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Group Name:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='Group Name:' /&gt;" Guid="e75c4935-ca4c-4627-8177-34c7e65a40e1" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uix:NGetText ContinueOnError="True" DisplayName="Get Text 'ID'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,143" sap2010:WorkflowViewState.IdRef="NGetText_18" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[memberid]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708014895074-01" ContentHash="n96lZP_PDkCkbDQWjFdsRw" DesignTimeRectangle="798, 614, 280, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl class='table-info--value' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' /&gt;" Guid="a258c3aa-4cb7-48a1-b638-0df5705015aa" InformativeScreenshot="b6daf02c3ad942921d682accc8b3f957.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/D6PH_4lNWUujs3cvskIUSw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="513, 614, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='ID:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='ID:' /&gt;" Guid="cbea629e-0963-4dfb-a1dc-bbe5d1595a1b" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <uix:NGetText ContinueOnError="True" DisplayName="Get Text 'Effective Date'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="556,143" sap2010:WorkflowViewState.IdRef="NGetText_19" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[effective]" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708014895074-01" ContentHash="_lDVqBcNCEubQi2UABlMJw" DesignTimeRectangle="798, 704, 280, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl class='table-info--value' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' /&gt;" Guid="e2245143-97d2-4a36-9715-d3c994840905" InformativeScreenshot="7c5f027e2a704767c89a7114a3a1f972.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/XoRuIsQXDEu9wTgomoXNvg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="513, 704, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Effective Date:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='Effective Date:' /&gt;" Guid="e20714d7-da47-4af2-9654-ab82f7cf7eb5" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NGetText.Target>
+            </uix:NGetText>
+            <ui:GetValue ContinueOnError="True" DisplayName="Get Text 'DIV'" sap:VirtualizedContainerService.HintSize="556,139" sap2010:WorkflowViewState.IdRef="GetValue_1">
               <ui:GetValue.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e98a803c-c8fb-4a60-818b-c4c8f1182ab9" InformativeScreenshot="e8d7f62040f868b2365cf0fbf0fc1cb6" Selector="&lt;webctrl css-selector='body&amp;gt;ks-provider-portal-app&amp;gt;home&amp;gt;ks-header-with-sidenav&amp;gt;mat-sidenav-container&amp;gt;mat-sidenav-content&amp;gt;div&amp;gt;div&amp;gt;ks-find-a-patient&amp;gt;div&amp;gt;div&amp;gt;ks-card&amp;gt;mat-card&amp;gt;mat-card-content&amp;gt;ks-patient-details&amp;gt;div&amp;gt;mat-tab-nav-panel&amp;gt;ks-patient-dental-benefits&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;ks-plan-info&amp;gt;div' parentid='mat-tab-nav-panel-0' tag='DIV' /&gt;" TimeoutMS="3000">
                   <ui:Target.WaitForReady>
@@ -569,42 +761,71 @@
                 <OutArgument x:TypeArguments="x:String">[details]</OutArgument>
               </ui:GetValue.Value>
             </ui:GetValue>
-            <ui:OutputDataTable DataTable="[history_table]" DisplayName="Output Data Table as Text" sap:VirtualizedContainerService.HintSize="524,113" sap2010:WorkflowViewState.IdRef="OutputDataTable_1" Text="[hist]" />
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[hist]" />
-            <ui:InvokeCode Code="Dim dict As New Dictionary(Of String, String)&#xA;&#xA;' Normalize line breaks&#xA;Dim cleanText As String = detailsText.Replace(vbCr, vbLf)&#xA;cleanText = System.Text.RegularExpressions.Regex.Replace(cleanText, &quot;\n{2,}&quot;, vbLf &amp; vbLf)&#xA;&#xA;' Helper function to extract value after a label&#xA;Dim ExtractField As Func(Of String, String) = Function(label As String) As String&#xA;    Dim pattern As String = label &amp; &quot;\s*:\s*(.*?)(?=\n\s*\w+\s*:\s*|$)&quot;&#xA;    Dim match As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(cleanText, pattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;    If match.Success Then&#xA;        Return match.Groups(1).Value.Trim()&#xA;    Else&#xA;        Return &quot;&quot;&#xA;    End If&#xA;End Function&#xA;&#xA;dict(&quot;Name&quot;) = ExtractField(&quot;Name&quot;)&#xA;dict(&quot;Relationship&quot;) = ExtractField(&quot;Relationship&quot;)&#xA;dict(&quot;GroupName&quot;) = ExtractField(&quot;Group Name&quot;)&#xA;dict(&quot;GroupNumber&quot;) = ExtractField(&quot;Group Number&quot;)&#xA;dict(&quot;BenefitPlanName&quot;) = ExtractField(&quot;Benefit Plan Name&quot;)&#xA;dict(&quot;ID&quot;) = ExtractField(&quot;ID&quot;)&#xA;dict(&quot;Product&quot;) = ExtractField(&quot;Product&quot;)&#xA;dict(&quot;EffectiveDate&quot;) = ExtractField(&quot;Effective Date&quot;)&#xA;dict(&quot;TerminationDate&quot;) = ExtractField(&quot;Termination Date&quot;)&#xA;dict(&quot;Status&quot;) = ExtractField(&quot;Status&quot;)&#xA;&#xA;patientDict = dict" ContinueOnError="True" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="524,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
-              <ui:InvokeCode.Arguments>
-                <InArgument x:TypeArguments="x:String" x:Key="detailsText ">[details]</InArgument>
-                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="patientDict">[patientDict]</OutArgument>
-              </ui:InvokeCode.Arguments>
-            </ui:InvokeCode>
-            <Assign sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_15">
+            <ui:OutputDataTable DataTable="[history_table]" DisplayName="Output Data Table as Text" sap:VirtualizedContainerService.HintSize="556,113" sap2010:WorkflowViewState.IdRef="OutputDataTable_1" Text="[hist]" />
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[hist]" />
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_20">
+              <Assign.To>
+                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[patientDict]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="556,565" sap2010:WorkflowViewState.IdRef="CommentOut_10">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,454" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeCode Code="Dim dict As New Dictionary(Of String, String)&#xA;&#xA;' Normalize line breaks&#xA;Dim cleanText As String = detailsText.Replace(vbCr, vbLf)&#xA;cleanText = System.Text.RegularExpressions.Regex.Replace(cleanText, &quot;\n{2,}&quot;, vbLf &amp; vbLf)&#xA;&#xA;' Helper function to extract value after a label&#xA;Dim ExtractField As Func(Of String, String) = Function(label As String) As String&#xA;    Dim pattern As String = label &amp; &quot;\s*:\s*(.*?)(?=\n\s*\w+\s*:\s*|$)&quot;&#xA;    Dim match As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(cleanText, pattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;    If match.Success Then&#xA;        Return match.Groups(1).Value.Trim()&#xA;    Else&#xA;        Return &quot;&quot;&#xA;    End If&#xA;End Function&#xA;&#xA;dict(&quot;Name&quot;) = ExtractField(&quot;Name&quot;)&#xA;dict(&quot;Relationship&quot;) = ExtractField(&quot;Relationship&quot;)&#xA;dict(&quot;GroupName&quot;) = ExtractField(&quot;Group Name&quot;)&#xA;dict(&quot;GroupNumber&quot;) = ExtractField(&quot;Group Number&quot;)&#xA;dict(&quot;BenefitPlanName&quot;) = ExtractField(&quot;Benefit Plan Name&quot;)&#xA;dict(&quot;ID&quot;) = ExtractField(&quot;ID&quot;)&#xA;dict(&quot;Product&quot;) = ExtractField(&quot;Product&quot;)&#xA;dict(&quot;EffectiveDate&quot;) = ExtractField(&quot;Effective Date&quot;)&#xA;dict(&quot;TerminationDate&quot;) = ExtractField(&quot;Termination Date&quot;)&#xA;dict(&quot;Status&quot;) = ExtractField(&quot;Status&quot;)&#xA;&#xA;patientDict = dict" ContinueOnError="True" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,394" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                    <ui:InvokeCode.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="detailsText">[details]</InArgument>
+                      <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="patientDict">[patientDict]</OutArgument>
+                    </ui:InvokeCode.Arguments>
+                  </ui:InvokeCode>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_15">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[patientCellMap]</OutArgument>
               </Assign.To>
               <Assign.Value>
-                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String) From { {"Name", "B5"}, {"ID", "B7"}, {"EffectiveDate", "B12"}, {"GroupName", "B14"}, {"GroupNumber", "B15"} }]</InArgument>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" xml:space="preserve">[New Dictionary(Of String, String) From {
+  {"B7","'"+ memberID},
+    {"B15", "'"+groupno},
+	  {"B14","'"+ Groupname},
+	    {"B5", Name},
+		{"B12", effective}
+}]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim cellMap As New Dictionary(Of String, String)&#xA;Dim additionalComments As New List(Of String)&#xA;&#xA;' Define category mappings: category name -&gt; cell + list of CDT codes&#xA;Dim categories As New Dictionary(Of String, Tuple(Of String, List(Of String)))&#xA;&#xA;categories(&quot;Exams&quot;) = Tuple.Create(&quot;B39&quot;, New List(Of String)({&quot;D0120&quot;, &quot;D0140&quot;, &quot;D0150&quot;}))&#xA;categories(&quot;Prophy&quot;) = Tuple.Create(&quot;B40&quot;, New List(Of String)({&quot;D1110&quot;, &quot;D1120&quot;}))&#xA;categories(&quot;Bitewings&quot;) = Tuple.Create(&quot;B41&quot;, New List(Of String)({&quot;D0272&quot;, &quot;D0274&quot;, &quot;D0277&quot;}))&#xA;categories(&quot;FMX_Pano&quot;) = Tuple.Create(&quot;B42&quot;, New List(Of String)({&quot;D0210&quot;, &quot;D0330&quot;}))&#xA;categories(&quot;Sealants&quot;) = Tuple.Create(&quot;B43&quot;, New List(Of String)({&quot;D1351&quot;}))&#xA;categories(&quot;Fluoride&quot;) = Tuple.Create(&quot;B44&quot;, New List(Of String)({&quot;D1206&quot;, &quot;D1208&quot;}))&#xA;categories(&quot;ScalingRootPlaning&quot;) = Tuple.Create(&quot;B45&quot;, New List(Of String)({&quot;D4341&quot;, &quot;D4342&quot;, &quot;D4346&quot;, &quot;D4355&quot;}))&#xA;&#xA;' Initialize category entries&#xA;For Each cat In categories.Keys&#xA;    cellMap(categories(cat).Item1) = &quot;&quot;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;===== START HISTORY PROCESSING =====&quot;)&#xA;Console.WriteLine(&quot;History Rows = &quot; &amp; historyData.Rows.Count)&#xA;&#xA;' Process each history row&#xA;For Each row As DataRow In historyData.Rows&#xA;&#xA;    Dim code As String = row(&quot;Code&quot;).ToString().Trim().ToUpper()&#xA;    Dim dos As String = If(row.IsNull(&quot;DOS&quot;), &quot;&quot;, row(&quot;DOS&quot;).ToString().Trim())&#xA;    Dim tooth As String = If(row.IsNull(&quot;Tooth&quot;), &quot;&quot;, row(&quot;Tooth&quot;).ToString().Trim())&#xA;    Dim area As String = If(row.IsNull(&quot;Area&quot;), &quot;&quot;, row(&quot;Area&quot;).ToString().Trim())&#xA;    Dim surface As String = If(row.IsNull(&quot;Surface&quot;), &quot;&quot;, row(&quot;Surface&quot;).ToString().Trim())&#xA;&#xA;    Console.WriteLine(&quot;&quot;)&#xA;    Console.WriteLine(&quot;Processing Code: &quot; &amp; code)&#xA;&#xA;    ' Build detail string&#xA;    Dim detailParts As New List(Of String)&#xA;&#xA;    If Not String.IsNullOrEmpty(tooth) Then detailParts.Add(&quot;Tooth: &quot; &amp; tooth)&#xA;    If Not String.IsNullOrEmpty(dos) Then detailParts.Add(dos)&#xA;    If Not String.IsNullOrEmpty(area) Then detailParts.Add(&quot;Area: &quot; &amp; area)&#xA;    If Not String.IsNullOrEmpty(surface) Then detailParts.Add(&quot;Surface: &quot; &amp; surface)&#xA;&#xA;    Dim detailString As String = String.Join(&quot;, &quot;, detailParts)&#xA;&#xA;    Console.WriteLine(&quot;Detail = &quot; &amp; detailString)&#xA;&#xA;    Dim matched As Boolean = False&#xA;&#xA;    ' Search categories&#xA;    For Each cat In categories.Keys&#xA;&#xA;        If categories(cat).Item2.Contains(code) Then&#xA;&#xA;            Dim cell As String = categories(cat).Item1&#xA;&#xA;            Console.WriteLine(&quot;Matched Category: &quot; &amp; cat &amp; &quot; -&gt; &quot; &amp; cell)&#xA;&#xA;            If String.IsNullOrEmpty(cellMap(cell)) Then&#xA;                cellMap(cell) = code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            Else&#xA;                cellMap(cell) &amp;= &quot;; &quot; &amp; code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            End If&#xA;&#xA;            matched = True&#xA;            Exit For&#xA;&#xA;        End If&#xA;&#xA;    Next&#xA;&#xA;    ' Not matched&#xA;    If Not matched Then&#xA;&#xA;        Dim comment As String = code&#xA;        If detailString &lt;&gt; &quot;&quot; Then&#xA;            comment &amp;= &quot; - &quot; &amp; detailString&#xA;        End If&#xA;&#xA;        Console.WriteLine(&quot;Added to Additional Comments:&quot;)&#xA;        Console.WriteLine(comment)&#xA;&#xA;        additionalComments.Add(comment)&#xA;&#xA;    End If&#xA;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== SUMMARY =====&quot;)&#xA;Console.WriteLine(&quot;Additional Comments Count = &quot; &amp; additionalComments.Count)&#xA;&#xA;For Each c As String In additionalComments&#xA;    Console.WriteLine(c)&#xA;Next&#xA;&#xA;If additionalComments.Count &gt; 0 Then&#xA;    cellMap(&quot;B46&quot;) = String.Join(&quot;; &quot;, additionalComments)&#xA;Else&#xA;    cellMap(&quot;B46&quot;) = &quot;No additional history&quot;&#xA;End If&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== CELL MAP =====&quot;)&#xA;&#xA;For Each kvp In cellMap&#xA;    Console.WriteLine(kvp.Key &amp; &quot; = &quot; &amp; kvp.Value)&#xA;Next&#xA;&#xA;historyCellMap = cellMap" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="524,403" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
-              <ui:InvokeCode.Arguments>
-                <InArgument x:TypeArguments="sd2:DataTable" x:Key="historyData">[history_table]</InArgument>
-                <InArgument x:TypeArguments="x:String" x:Key="detailsText">[details]</InArgument>
-                <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="historyCellMap">[historyCellMap]</OutArgument>
-              </ui:InvokeCode.Arguments>
-            </ui:InvokeCode>
-            <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="590,797" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_3" InstanceCachePeriod="3000" WorkbookPath="C:\Users\tsp-6\Downloads\Aetaiio-main\Aetaiio-main\.templates\FULL BOB TEMPLATE.xlsx">
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="556,201" sap2010:WorkflowViewState.IdRef="CommentOut_11">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </ui:CommentOut.Body>
+            </ui:CommentOut>
+            <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="556,1077" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_3" InstanceCachePeriod="3000" WorkbookPath="[templatepath]">
               <ui:ExcelApplicationScope.Body>
                 <ActivityAction x:TypeArguments="ui:WorkbookApplication">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,655" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="522,935" sap2010:WorkflowViewState.IdRef="Sequence_21">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each currentKeyValuePairOfTextAndText" sap:VirtualizedContainerService.HintSize="452,302" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[coverageCellMap]">
+                    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each currentKeyValuePairOfTextAndText" sap:VirtualizedContainerService.HintSize="488,302" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[coverageCellMap]">
                       <ui:ForEach.Body>
                         <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
                           <ActivityAction.Argument>
@@ -621,19 +842,72 @@
                         </ActivityAction>
                       </ui:ForEach.Body>
                     </ui:ForEach>
-                    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,293" sap2010:WorkflowViewState.IdRef="ForEach`1_4" Values="[historyCellMap]">
+                    <If Condition="[nohistory = False]" sap:VirtualizedContainerService.HintSize="488,573" sap2010:WorkflowViewState.IdRef="If_2">
+                      <If.Then>
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,353" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,293" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[historyCellMap]">
+                            <ui:ForEach.Body>
+                              <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="CurrentItem" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="Sheet1" Text="[CurrentItem.Value]" />
+                                </Sequence>
+                              </ActivityAction>
+                            </ui:ForEach.Body>
+                          </ui:ForEach>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ExcelApplicationScope.Body>
+            </ui:ExcelApplicationScope>
+            <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="556,495" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" WorkbookPath="[templatepath]">
+              <ui:ExcelApplicationScope.Body>
+                <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,353" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,293" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[patientCellMap]">
                       <ui:ForEach.Body>
                         <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="CurrentItem" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_19">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="Sheet1" Text="[CurrentItem.Value]" />
+                            <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="Sheet1" Text="[CurrentItem.Value]" />
                           </Sequence>
                         </ActivityAction>
                       </ui:ForEach.Body>
@@ -641,53 +915,14 @@
                   </Sequence>
                 </ActivityAction>
               </ui:ExcelApplicationScope.Body>
+              <ui:ExcelApplicationScope.InstanceCachePeriod>
+                <InArgument x:TypeArguments="x:Int32">
+                  <Literal x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="Literal`1_3" Value="3000" />
+                </InArgument>
+              </ui:ExcelApplicationScope.InstanceCachePeriod>
             </ui:ExcelApplicationScope>
-            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="590,657" sap2010:WorkflowViewState.IdRef="CommentOut_2">
-              <ui:CommentOut.Body>
-                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="554,546" sap2010:WorkflowViewState.IdRef="Sequence_24">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="520,486" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" InstanceCachePeriod="3000" WorkbookPath="C:\Users\tsp-6\Downloads\Aetaiio-main\Aetaiio-main\.templates\FULL BOB TEMPLATE.xlsx">
-                    <ui:ExcelApplicationScope.Body>
-                      <ActivityAction x:TypeArguments="ui:WorkbookApplication">
-                        <ActivityAction.Argument>
-                          <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
-                        </ActivityAction.Argument>
-                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,353" sap2010:WorkflowViewState.IdRef="Sequence_18">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,293" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[patientCellMap]">
-                            <ui:ForEach.Body>
-                              <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
-                                <ActivityAction.Argument>
-                                  <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="CurrentItem" />
-                                </ActivityAction.Argument>
-                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_19">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                  <ui:ExcelWriteCell Cell="[CurrentItem.Value]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="Sheet1" Text="[patientDict(CurrentItem.Key)]" />
-                                </Sequence>
-                              </ActivityAction>
-                            </ui:ForEach.Body>
-                          </ui:ForEach>
-                        </Sequence>
-                      </ActivityAction>
-                    </ui:ExcelApplicationScope.Body>
-                  </ui:ExcelApplicationScope>
-                </Sequence>
-              </ui:CommentOut.Body>
-            </ui:CommentOut>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="590,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[details]" />
-            <Assign sap:VirtualizedContainerService.HintSize="590,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[details]" />
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[codeToCellMap]</OutArgument>
               </Assign.To>
@@ -743,7 +978,7 @@
 }]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[infoTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="590,537" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[infoTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="556,546" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd2:DataRow">
                   <ActivityAction.Argument>
@@ -755,7 +990,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="484,304" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" WorkbookPath="C:\Users\tsp-6\Downloads\Aetaiio-main\Aetaiio-main\.templates\FULL BOB TEMPLATE.xlsx">
+                    <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="484,304" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" WorkbookPath="[templatepath]">
                       <ui:ExcelApplicationScope.Body>
                         <ActivityAction x:TypeArguments="ui:WorkbookApplication">
                           <ActivityAction.Argument>
@@ -776,6 +1011,46 @@
                 </ActivityAction>
               </ui:ForEachRow.Body>
             </ui:ForEachRow>
+            <Assign sap:VirtualizedContainerService.HintSize="556,175" sap2010:WorkflowViewState.IdRef="Assign_19">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[newFilePath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String" xml:space="preserve">[Path.Combine(
+    Path.GetDirectoryName(templatePath),
+    $"FULL_{name}_DDIL.xlsx"
+)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:RenameFileX FileResource="{x:Null}" OutputFileResource="{x:Null}" DisplayName="Rename File" FilePath="[templatePath]" sap:VirtualizedContainerService.HintSize="556,223" sap2010:WorkflowViewState.IdRef="RenameFileX_1" KeepExtension="True" NewName="[System.IO.Path.GetFileName(newFilePath)]" />
+            <ugad:GoogleDriveApplicationScope ContinueOnError="{x:Null}" Account="mohammeds@tusksupportpartners.com" ConnectionAccountName="mohammeds@tusksupportpartners.com #2" ConnectionId="ba0aaa90-88ea-4266-bf17-b3d49afb2900" Connector="uipath-google-drive" DisplayName="Use Google Drive" sap:VirtualizedContainerService.HintSize="556,499" sap2010:WorkflowViewState.IdRef="GoogleDriveApplicationScope_1" Timeout="1000" UseConnectionService="True" UserEmail="mohammeds@tusksupportpartners.com">
+              <ugad:GoogleDriveApplicationScope.Body>
+                <ActivityAction x:TypeArguments="ugad:IGoogleDriveTarget">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ugad:IGoogleDriveTarget" Name="GoogleDrive" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,324" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uga:UploadFile ContinueOnError="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" Convert="False" DisplayName="Upload File" DriveTarget="[GoogleDrive]" sap:VirtualizedContainerService.HintSize="416,264" sap2010:WorkflowViewState.IdRef="UploadFile_1" LocalFilePath="[newFilePath]" ParentFolderName="templates" ParentId="https://drive.google.com/drive/folders/1BUNQTjaQaQgVlEMNIGhWB7j6wg0q0MuT?usp=drive_link" ParentIdSelectionMode="Browse" SupportsTeamDrives="False" UpdateExisting="False" />
+                  </Sequence>
+                </ActivityAction>
+              </ugad:GoogleDriveApplicationScope.Body>
+              <ugad:GoogleDriveApplicationScope.CredentialID>
+                <InArgument x:TypeArguments="x:String">
+                  <Literal x:TypeArguments="x:String" Value="" />
+                </InArgument>
+              </ugad:GoogleDriveApplicationScope.CredentialID>
+              <ugad:GoogleDriveApplicationScope.CredentialSecret>
+                <InArgument x:TypeArguments="x:String">
+                  <Literal x:TypeArguments="x:String" Value="" />
+                </InArgument>
+              </ugad:GoogleDriveApplicationScope.CredentialSecret>
+            </ugad:GoogleDriveApplicationScope>
+            <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[templatePath1]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="556,215" sap2010:WorkflowViewState.IdRef="CopyFile_1" Path="[downloadspath]" />
           </Sequence>
         </ActivityAction>
       </uix:NApplicationCard.Body>

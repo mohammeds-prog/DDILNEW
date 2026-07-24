@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="rfl-gwQ4SEKLYUIGfJ8R4Q" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708014895074-01" CVScreenId="6a41353a-1ca2-4f62-9695-8c2793c0c89e" CvType="AnyWordGroup" DesignTimeRectangle="798, 508, 280, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='table-info--value' parentid='mat-tab-nav-panel-0' tag='SPAN' /&gt;" Guid="2717d230-6b80-4b74-b8b1-319811ff772a" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="513, 478, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Relationship:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='Relationship:' /&gt;" Guid="02294a9a-1877-43be-a113-834191e94a61" SearchSteps="FuzzySelector" />
+          <Target DesignTimeRectangle="513, 508, 280, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Group Name:' class='table-info--label' parentid='mat-tab-nav-panel-0' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' check:innerText='Group Name:' /&gt;" Guid="e75c4935-ca4c-4627-8177-34c7e65a40e1" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="7bcdb60013b52ea2826805e83035f4f9.jpg" xmlns="">0_Q5MAR6xr0qsa09Oq1D3qw</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

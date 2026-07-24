@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="iZBLRqPG70av03pQ4KK6cg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708090806758-01" CVScreenId="71f7ef80-151c-4382-a8c7-40cd822aec6f" CvTextArea="903, 674, 131, 15" CvTextArgument="No history found." CvType="Text" DesignTimeRectangle="513, 662, 910, 30" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;No history found. &amp;#x9;&amp;#x9;&amp;#x9;' parentid='mat-tab-nav-panel-0' tag='DIV' /&gt;" Guid="7099d401-33d0-4d87-8c62-42d71afb57f4" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="1221, 516, 165, 48" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='mat-tab-link-11' tag='A' type='' class='mdc-tab mat-mdc-tab-link mat-focus-indicator mdc-tab--active mdc-tab-indicator--active' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Patient History &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Patient History' /&gt;" Guid="faa0457c-4f09-4e2e-a2a6-8b113fecdb89" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="f7f4e7dcab16714db41212dd42cb060f.jpg" xmlns="">0JIJ3EVhMF06-FBd9au3l5Q</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "No history found.",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "8iy29K67q0Wl86h1FhLlQw",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/8iy29K67q0Wl86h1FhLlQw",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-07-20T21:30:56.4562035Z",
+  "Updated": "2026-07-20T21:30:56.4562035Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
