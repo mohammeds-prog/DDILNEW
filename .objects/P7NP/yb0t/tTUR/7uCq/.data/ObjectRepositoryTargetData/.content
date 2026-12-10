@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="FhMiyEMOaE689CrS9LzKIQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708086480176-04" DesignTimeRectangle="1061, 324, 205, 25" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='mat-input-3' tag='INPUT' type='text' class='mat-mdc-input-element dateInput ng-pristine ng-invalid mat-mdc-form-field-input-control mdc-text-field__input cdk-text-field-autofill-monitored ng-touched' aaname='Date of Birth' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="286dd3d2-9642-4686-9c3c-e3c371ad4a0d" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="1061, 310, 91, 12" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='mat-mdc-form-field-label-3' tag='LABEL' type='' class='mdc-floating-label mat-mdc-floating-label mdc-floating-label--float-above' aaname='' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='DATE OF BIRTH' /&gt;" Guid="bc5e797a-c5d6-4d8a-8def-cf8ec06d0425" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="14391d8e963c972df6eebb87570d2eb0.jpg" xmlns="">0YXJiK8DjIUSjfmTEsfKuGg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">TypeInto</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

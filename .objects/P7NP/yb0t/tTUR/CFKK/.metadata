@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Subscriber ID or SSN",
+  "Type": "Element",
+  "TaxonomyType": "Password",
+  "Id": "CFKKesm1W0GyyKHFMgLG0w",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/CFKKesm1W0GyyKHFMgLG0w",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-10-23T20:43:50.3589698Z",
+  "Updated": "2026-10-23T20:43:50.3589698Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Coverage(1)",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "SWyY_H24S0yvbWNwbfbk-g",
+  "Reference": "TbIVkaqLgUmwT-raVvlgvg/SWyY_H24S0yvbWNwbfbk-g",
+  "ParentRef": "TbIVkaqLgUmwT-raVvlgvg/tTUR2MNvGEimvOBCTecc_Q",
+  "Created": "2026-10-23T21:20:49.7662091Z",
+  "Updated": "2026-10-23T21:20:49.7662091Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.5.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

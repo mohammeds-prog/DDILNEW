@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="A66l21RzPUemAAB8Dj2H9Q" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708064064029-02" CVScreenId="0c606ebd-0ba3-464b-836b-90d4a77534f1" CvElementArea="807, 700, 119, 37" CvTextArea="830, 710, 73, 17" CvTextArgument="Coverage" CvType="Button" DesignTimeRectangle="831, 711, 71, 15" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='mdc-tab__text-label' parentid='mat-tab-link-20' tag='SPAN' /&gt;" Guid="ebba3138-b804-4608-ac70-cffb13cf4492" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="700, 711, 82, 15" ElementType="Text" FuzzySelectorArgument="&lt;webctrl class='mdc-tab__text-label' parentid='mat-tab-link-19' tag='SPAN' type='' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Limitations &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;' matching:class='fuzzy' fuzzylevel:class='0.0' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Limitations' /&gt;" Guid="b7093ba4-53a6-4fcd-ace1-70351edc76be" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="b8c6b71d9f5ef36a6e4198ba403cbeeb.jpg" xmlns="">09iwtLBSNVEKcdXNVHsI2Lg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

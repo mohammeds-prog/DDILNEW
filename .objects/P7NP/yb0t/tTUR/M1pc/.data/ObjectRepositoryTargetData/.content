@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="QfCjdwNMoEGnxR8G85c9Sg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708043512154-01" CVScreenId="caef7639-ad8f-4517-8e13-b9a40e12e865" CvTextArea="912, 489, 112, 12" CvTextArgument="Patient not found." CvType="Text" DesignTimeRectangle="498, 487, 940, 17" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Patient not found.' tag='DIV' /&gt;" Guid="e97cf268-fb35-4a96-88b3-cebbc08e8c1c" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="553, 397, 211, 20" ElementType="Text" FuzzySelectorArgument="&lt;webctrl parentid='mat-mdc-checkbox-1' tag='LABEL' type='' class='mdc-label' aaname=' &amp;#x9;&amp;#x9;&amp;#x9;&amp;#x9;Include terminated members &amp;#x9;&amp;#x9;    ' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Include terminated members' /&gt;" Guid="4a606cf8-ed25-403f-aece-e9c5d9bc8701" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="40060755eb9bdb498670b752d48132d5.jpg" xmlns="">0baLsa3IdiEm6Ozttyc1RWQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

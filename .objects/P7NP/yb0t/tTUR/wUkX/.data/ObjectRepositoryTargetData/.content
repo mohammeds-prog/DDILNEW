@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="GozY4_R27E2eKbYJna4vXg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708064064029-02" CVScreenId="e33cce07-2aaf-4adb-8050-b65371079e80" CvTextArea="695, 764, 137, 14" CvTextArgument="In Network Premier" CvType="Text" DesignTimeRectangle="696, 764, 135, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='In Network Premier' class='mdc-tab__text-label' tag='SPAN' /&gt;" Guid="f5177bca-ec9e-438b-9a5c-84d43dc7f55b" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="537, 764, 111, 14" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='In Network PPO' class='mdc-tab__text-label' tag='SPAN' type='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='In Network PPO' /&gt;" Guid="f10121b2-93c3-4098-9d77-e8e941db9767" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="717e9c2de8bfa50a00bca1784a35719b.jpg" xmlns="">0gfUrGdc0e0edE_7ejo9pUg</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

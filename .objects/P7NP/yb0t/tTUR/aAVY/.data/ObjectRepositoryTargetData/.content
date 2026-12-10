@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="yWgz8modjkuArUSKZEqD5Q" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708064064029-02" CVScreenId="278b5626-c62e-435b-a29a-254961fe9f2c" CvElementArea="519, 480, 901, 32" CvType="InputBox" DesignTimeRectangle="513, 493, 106, 16" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl parentid='mat-select-value-2' tag='SPAN' /&gt;" Guid="335ae9a7-565c-4668-ab16-cf5e5299445a" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target DesignTimeRectangle="513, 474, 60, 12" FuzzySelectorArgument="&lt;webctrl parentid='mat-mdc-form-field-label-16' tag='MAT-LABEL' type='' class='' aaname='Provider:' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='PROVIDER:' /&gt;" Guid="aa3c36a2-980b-41cb-9805-6e658e03b0a8" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="e77115260e9af31d3298974fee152f22.jpg" xmlns="">0gq15JvX2OECXtcKlA6G5CQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>
