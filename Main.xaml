@@ -163,7 +163,7 @@
       <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1299,17620" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1299,17628" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="newFilePath" />
       <Variable x:TypeArguments="x:String" Name="templatepath1" />
@@ -190,13 +190,13 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Provider Portal" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="900,17597" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Provider Portal" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="900,17605" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="898,17402" sap2010:WorkflowViewState.IdRef="Sequence_1">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="898,17410" sap2010:WorkflowViewState.IdRef="Sequence_1">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd2:DataTable" Name="tablee" />
               <Variable x:TypeArguments="x:String" Name="effective" />
@@ -213,14 +213,14 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ReadCsvFile PathResource="{x:Null}" DataTable="[tablee]" Delimitator="Comma" DelimitatorForViewModel="Comma" DisplayName="Read CSV" FilePath="C:/Users/tsp-6/Downloads/DDIL Missing - 5 per plan - Member ID edit log.csv" sap:VirtualizedContainerService.HintSize="864,170" sap2010:WorkflowViewState.IdRef="ReadCsvFile_1" />
+            <ui:ReadCsvFile PathResource="{x:Null}" DataTable="[tablee]" Delimitator="Comma" DelimitatorForViewModel="Comma" DisplayName="Read CSV" FilePath="C:/Users/tsp-6/Downloads/DDIL Missing - 5 per plan - Member ID edit log.csv" sap:VirtualizedContainerService.HintSize="864,174" sap2010:WorkflowViewState.IdRef="ReadCsvFile_1" />
             <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[tablee]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="864,17172" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd2:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="862,16999" sap2010:WorkflowViewState.IdRef="Sequence_58">
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="862,16995" sap2010:WorkflowViewState.IdRef="Sequence_58">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Name="dob" />
                       <Variable x:TypeArguments="x:String" Name="namee" />
@@ -231,7 +231,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="Assign_22">
+                    <Assign sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="Assign_22">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[memberr]</OutArgument>
                       </Assign.To>
@@ -239,7 +239,7 @@
                         <InArgument x:TypeArguments="x:String">[CurrentRow("New Member ID").ToString()]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="Assign_23">
+                    <Assign sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="Assign_23">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[namee]</OutArgument>
                       </Assign.To>
@@ -247,7 +247,7 @@
                         <InArgument x:TypeArguments="x:String">[CurrentRow("First Name").ToString()]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="Assign_24">
+                    <Assign sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="Assign_24">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[dob]</OutArgument>
                       </Assign.To>
@@ -255,15 +255,15 @@
                         <InArgument x:TypeArguments="x:String">[CurrentRow("Date of Birth").ToString()]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="828,408" sap2010:WorkflowViewState.IdRef="CommentOut_27">
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="828,412" sap2010:WorkflowViewState.IdRef="CommentOut_27">
                       <ui:CommentOut.Body>
-                        <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="650,297" sap2010:WorkflowViewState.IdRef="Sequence_61">
+                        <Sequence DisplayName="Ignored activities" sap:VirtualizedContainerService.HintSize="450,297" sap2010:WorkflowViewState.IdRef="Sequence_61">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Subscriber ID or SSN'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,237" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Text="[memberr]" Version="V5">
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Subscriber ID or SSN'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,237" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="SameAsCard" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Text="[memberr]" Version="V5">
                             <uix:NTypeInto.Target>
                               <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708043512154-01" CVScreenId="aae12c0f-4ee2-4633-8027-e7c75062c7bf" ContentHash="3C2qLhswz0Oz1lqM9fpr1g" CvElementArea="510, 316, 285, 45" CvType="InputBox" DesignTimeRectangle="513, 284, 239, 65" ElementType="InputBoxPassword" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='mat-mdc-form-field-infix' tag='DIV' /&gt;" Guid="4500c287-a569-4bce-806a-5d1b040aad49" InformativeScreenshot="d8731eedd4db8d5b259a6034e7a92a54.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/CFKKesm1W0GyyKHFMgLG0w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
                                 <uix:TargetAnchorable.Anchors>
@@ -435,20 +435,20 @@
                         </Sequence>
                       </ui:CommentOut.Body>
                     </ui:CommentOut>
-                    <ui:BuildDataTable DataTable="[infoTable]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="828,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Procedure_x0020_Code&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Frequency_x0020_and_x0020_Percentage&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-                    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentCode" sap:VirtualizedContainerService.HintSize="828,7443" sap2010:WorkflowViewState.IdRef="ForEach`1_9" Values="[codesList]">
+                    <ui:BuildDataTable DataTable="[infoTable]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="828,96" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;Procedure_x0020_Code&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;Frequency_x0020_and_x0020_Percentage&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+                    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each currentCode" sap:VirtualizedContainerService.HintSize="828,7383" sap2010:WorkflowViewState.IdRef="ForEach`1_9" Values="[codesList]">
                       <ui:ForEach.Body>
                         <ActivityAction x:TypeArguments="x:String">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="x:String" Name="currentCode" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="826,7312" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="826,7248" sap2010:WorkflowViewState.IdRef="Sequence_5">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'CODE(s) SEARCH'" EmptyFieldMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="792,246" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Text="[currentCode]" Version="V5">
+                            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'CODE(s) SEARCH'" EmptyFieldMode="None" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="792,250" sap2010:WorkflowViewState.IdRef="NTypeInto_3" InteractionMode="SameAsCard" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Text="[currentCode]" Version="V5">
                               <uix:NTypeInto.Target>
                                 <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708083831371-02" ContentHash="3t-FQjh8L0Ga5YqWST6B2w" DesignTimeRectangle="513, 554, 664, 25" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='mat-mdc-chip-list-input-0' tag='INPUT' type='' class='mat-mdc-chip-input mat-mdc-input-element mdc-text-field__input mat-input-element mat-mdc-autocomplete-trigger mat-mdc-form-field-input-control' aaname='CODE(s) SEARCH:' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="80db3fc2-d727-4f90-b605-3ccc100b00ac" InformativeScreenshot="fbe842e39834c7a4e878c9c7e5d4db55.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/6kvUHPvyp0210px-iyAvRw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                                   <uix:TargetAnchorable.Anchors>
@@ -459,7 +459,7 @@
                                 </uix:TargetAnchorable>
                               </uix:NTypeInto.Target>
                             </uix:NTypeInto>
-                            <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="792,167" sap2010:WorkflowViewState.IdRef="SendHotkey_1" KeyModifiers="None" SpecialKey="True">
+                            <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="334,135" sap2010:WorkflowViewState.IdRef="SendHotkey_1" KeyModifiers="None" SpecialKey="True">
                               <ui:SendHotkey.Key>
                                 <InArgument x:TypeArguments="x:String">
                                   <Literal x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="Literal`1_3">tab</Literal>
@@ -476,7 +476,7 @@
                                 </ui:Target>
                               </ui:SendHotkey.Target>
                             </ui:SendHotkey>
-                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Clear'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="792,194" sap2010:WorkflowViewState.IdRef="NClick_8" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Clear'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="792,198" sap2010:WorkflowViewState.IdRef="NClick_8" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
                               <uix:NClick.Target>
                                 <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/coverage/6708013094625-03" CVScreenId="09c729aa-6c0b-4c3a-9224-8813582717ed" ContentHash="UFzVmZZEA0GxqQ59xR-iUA" CvElementArea="1201, 653, 123, 44" CvTextArea="1226, 667, 72, 15" CvTextArgument="SEARCH" CvType="Button" DesignTimeRectangle="1201, 653, 123, 43" ElementVisibilityArgument="Interactive" Guid="9b9ce20c-fa56-47cb-ad25-5b05ad0a1081" InformativeScreenshot="79acccaf43827e41f961340a0e864bce.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/aoDKsd5gPEGaqCB3bzzO3g" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
                                   <uix:TargetAnchorable.Anchors>
@@ -493,12 +493,12 @@
                                 </uix:TargetAnchorable>
                               </uix:NClick.Target>
                             </uix:NClick>
-                            <Delay sap:VirtualizedContainerService.HintSize="792,123" sap2010:WorkflowViewState.IdRef="Delay_1">
+                            <Delay sap:VirtualizedContainerService.HintSize="792,127" sap2010:WorkflowViewState.IdRef="Delay_1">
                               <InArgument x:TypeArguments="x:TimeSpan">
                                 <Literal x:TypeArguments="x:TimeSpan" sap2010:WorkflowViewState.IdRef="Literal`1_1" Value="00:00:01" />
                               </InArgument>
                             </Delay>
-                            <uix:NCheckState DisplayName="Check App State 'Not a Covered Member Be…'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="792,1880" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Timeout="3" Version="V5">
+                            <uix:NCheckState DisplayName="Check App State 'Not a Covered Member Be…'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="792,1890" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Timeout="3" Version="V5">
                               <uix:NCheckState.IfExists>
                                 <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="686,401" sap2010:WorkflowViewState.IdRef="Sequence_10">
                                   <sap:WorkflowViewStateService.ViewState>
@@ -690,15 +690,15 @@
                                 </Sequence>
                               </ui:CommentOut.Body>
                             </ui:CommentOut>
-                            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="792,2816" sap2010:WorkflowViewState.IdRef="CommentOut_24">
+                            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="792,2722" sap2010:WorkflowViewState.IdRef="CommentOut_24">
                               <ui:CommentOut.Body>
-                                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="756,2714" sap2010:WorkflowViewState.IdRef="Sequence_55">
+                                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="756,2616" sap2010:WorkflowViewState.IdRef="Sequence_55">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <uix:NCheckState DisplayName="Check App State 'No history found.'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="722,2654" sap2010:WorkflowViewState.IdRef="NCheckState_15" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Timeout="10" Version="V5">
+                                  <uix:NCheckState DisplayName="Check App State 'No history found.'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="722,2556" sap2010:WorkflowViewState.IdRef="NCheckState_15" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Timeout="10" Version="V5">
                                     <uix:NCheckState.IfExists>
                                       <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="720,226" sap2010:WorkflowViewState.IdRef="Sequence_36">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -717,7 +717,7 @@
                                       </Sequence>
                                     </uix:NCheckState.IfExists>
                                     <uix:NCheckState.IfNotExists>
-                                      <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="720,2092" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                                      <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="720,1988" sap2010:WorkflowViewState.IdRef="Sequence_37">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -819,22 +819,22 @@
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
                                         </uix:NExtractDataGeneric>
-                                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim cellMap As New Dictionary(Of String, String)&#xA;Dim additionalComments As New List(Of String)&#xA;&#xA;' Define category mappings: category name -&gt; cell + list of CDT codes&#xA;Dim categories As New Dictionary(Of String, Tuple(Of String, List(Of String)))&#xA;&#xA;categories(&quot;Exams&quot;) = Tuple.Create(&quot;B39&quot;, New List(Of String)({&quot;D0120&quot;, &quot;D0140&quot;, &quot;D0150&quot;}))&#xA;categories(&quot;Prophy&quot;) = Tuple.Create(&quot;B40&quot;, New List(Of String)({&quot;D1110&quot;, &quot;D1120&quot;}))&#xA;categories(&quot;Bitewings&quot;) = Tuple.Create(&quot;B41&quot;, New List(Of String)({&quot;D0272&quot;, &quot;D0274&quot;, &quot;D0277&quot;}))&#xA;categories(&quot;FMX_Pano&quot;) = Tuple.Create(&quot;B42&quot;, New List(Of String)({&quot;D0210&quot;, &quot;D0330&quot;}))&#xA;categories(&quot;Sealants&quot;) = Tuple.Create(&quot;B43&quot;, New List(Of String)({&quot;D1351&quot;}))&#xA;categories(&quot;Fluoride&quot;) = Tuple.Create(&quot;B44&quot;, New List(Of String)({&quot;D1206&quot;, &quot;D1208&quot;}))&#xA;categories(&quot;ScalingRootPlaning&quot;) = Tuple.Create(&quot;B45&quot;, New List(Of String)({&quot;D4341&quot;, &quot;D4342&quot;, &quot;D4346&quot;, &quot;D4355&quot;}))&#xA;&#xA;' Initialize category entries&#xA;For Each cat In categories.Keys&#xA;    cellMap(categories(cat).Item1) = &quot;&quot;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;===== START HISTORY PROCESSING =====&quot;)&#xA;Console.WriteLine(&quot;History Rows = &quot; &amp; historyData.Rows.Count)&#xA;&#xA;' Process each history row&#xA;For Each row As DataRow In historyData.Rows&#xA;&#xA;    Dim code As String = row(&quot;Code&quot;).ToString().Trim().ToUpper()&#xA;    Dim dos As String = If(row.IsNull(&quot;DOS&quot;), &quot;&quot;, row(&quot;DOS&quot;).ToString().Trim())&#xA;    Dim tooth As String = If(row.IsNull(&quot;Tooth&quot;), &quot;&quot;, row(&quot;Tooth&quot;).ToString().Trim())&#xA;    Dim area As String = If(row.IsNull(&quot;Area&quot;), &quot;&quot;, row(&quot;Area&quot;).ToString().Trim())&#xA;    Dim surface As String = If(row.IsNull(&quot;Surface&quot;), &quot;&quot;, row(&quot;Surface&quot;).ToString().Trim())&#xA;&#xA;    Console.WriteLine(&quot;&quot;)&#xA;    Console.WriteLine(&quot;Processing Code: &quot; &amp; code)&#xA;&#xA;    ' Build detail string&#xA;    Dim detailParts As New List(Of String)&#xA;&#xA;    If Not String.IsNullOrEmpty(tooth) Then detailParts.Add(&quot;Tooth: &quot; &amp; tooth)&#xA;    If Not String.IsNullOrEmpty(dos) Then detailParts.Add(dos)&#xA;    If Not String.IsNullOrEmpty(area) Then detailParts.Add(&quot;Area: &quot; &amp; area)&#xA;    If Not String.IsNullOrEmpty(surface) Then detailParts.Add(&quot;Surface: &quot; &amp; surface)&#xA;&#xA;    Dim detailString As String = String.Join(&quot;, &quot;, detailParts)&#xA;&#xA;    Console.WriteLine(&quot;Detail = &quot; &amp; detailString)&#xA;&#xA;    Dim matched As Boolean = False&#xA;&#xA;    ' Search categories&#xA;    For Each cat In categories.Keys&#xA;&#xA;        If categories(cat).Item2.Contains(code) Then&#xA;&#xA;            Dim cell As String = categories(cat).Item1&#xA;&#xA;            Console.WriteLine(&quot;Matched Category: &quot; &amp; cat &amp; &quot; -&gt; &quot; &amp; cell)&#xA;&#xA;            If String.IsNullOrEmpty(cellMap(cell)) Then&#xA;                cellMap(cell) = code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            Else&#xA;                cellMap(cell) &amp;= &quot;; &quot; &amp; code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            End If&#xA;&#xA;            matched = True&#xA;            Exit For&#xA;&#xA;        End If&#xA;&#xA;    Next&#xA;&#xA;    ' Not matched&#xA;    If Not matched Then&#xA;&#xA;        Dim comment As String = code&#xA;        If detailString &lt;&gt; &quot;&quot; Then&#xA;            comment &amp;= &quot; - &quot; &amp; detailString&#xA;        End If&#xA;&#xA;        Console.WriteLine(&quot;Added to Additional Comments:&quot;)&#xA;        Console.WriteLine(comment)&#xA;&#xA;        additionalComments.Add(comment)&#xA;&#xA;    End If&#xA;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== SUMMARY =====&quot;)&#xA;Console.WriteLine(&quot;Additional Comments Count = &quot; &amp; additionalComments.Count)&#xA;&#xA;For Each c As String In additionalComments&#xA;    Console.WriteLine(c)&#xA;Next&#xA;&#xA;If additionalComments.Count &gt; 0 Then&#xA;    cellMap(&quot;B46&quot;) = String.Join(&quot;; &quot;, additionalComments)&#xA;Else&#xA;    cellMap(&quot;B46&quot;) = &quot;No additional history&quot;&#xA;End If&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== CELL MAP =====&quot;)&#xA;&#xA;For Each kvp In cellMap&#xA;    Console.WriteLine(kvp.Key &amp; &quot; = &quot; &amp; kvp.Value)&#xA;Next&#xA;&#xA;historyCellMap = cellMap" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="686,403" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+                                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim cellMap As New Dictionary(Of String, String)&#xA;Dim additionalComments As New List(Of String)&#xA;&#xA;' Define category mappings: category name -&gt; cell + list of CDT codes&#xA;Dim categories As New Dictionary(Of String, Tuple(Of String, List(Of String)))&#xA;&#xA;categories(&quot;Exams&quot;) = Tuple.Create(&quot;B39&quot;, New List(Of String)({&quot;D0120&quot;, &quot;D0140&quot;, &quot;D0150&quot;}))&#xA;categories(&quot;Prophy&quot;) = Tuple.Create(&quot;B40&quot;, New List(Of String)({&quot;D1110&quot;, &quot;D1120&quot;}))&#xA;categories(&quot;Bitewings&quot;) = Tuple.Create(&quot;B41&quot;, New List(Of String)({&quot;D0272&quot;, &quot;D0274&quot;, &quot;D0277&quot;}))&#xA;categories(&quot;FMX_Pano&quot;) = Tuple.Create(&quot;B42&quot;, New List(Of String)({&quot;D0210&quot;, &quot;D0330&quot;}))&#xA;categories(&quot;Sealants&quot;) = Tuple.Create(&quot;B43&quot;, New List(Of String)({&quot;D1351&quot;}))&#xA;categories(&quot;Fluoride&quot;) = Tuple.Create(&quot;B44&quot;, New List(Of String)({&quot;D1206&quot;, &quot;D1208&quot;}))&#xA;categories(&quot;ScalingRootPlaning&quot;) = Tuple.Create(&quot;B45&quot;, New List(Of String)({&quot;D4341&quot;, &quot;D4342&quot;, &quot;D4346&quot;, &quot;D4355&quot;}))&#xA;&#xA;' Initialize category entries&#xA;For Each cat In categories.Keys&#xA;    cellMap(categories(cat).Item1) = &quot;&quot;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;===== START HISTORY PROCESSING =====&quot;)&#xA;Console.WriteLine(&quot;History Rows = &quot; &amp; historyData.Rows.Count)&#xA;&#xA;' Process each history row&#xA;For Each row As DataRow In historyData.Rows&#xA;&#xA;    Dim code As String = row(&quot;Code&quot;).ToString().Trim().ToUpper()&#xA;    Dim dos As String = If(row.IsNull(&quot;DOS&quot;), &quot;&quot;, row(&quot;DOS&quot;).ToString().Trim())&#xA;    Dim tooth As String = If(row.IsNull(&quot;Tooth&quot;), &quot;&quot;, row(&quot;Tooth&quot;).ToString().Trim())&#xA;    Dim area As String = If(row.IsNull(&quot;Area&quot;), &quot;&quot;, row(&quot;Area&quot;).ToString().Trim())&#xA;    Dim surface As String = If(row.IsNull(&quot;Surface&quot;), &quot;&quot;, row(&quot;Surface&quot;).ToString().Trim())&#xA;&#xA;    Console.WriteLine(&quot;&quot;)&#xA;    Console.WriteLine(&quot;Processing Code: &quot; &amp; code)&#xA;&#xA;    ' Build detail string&#xA;    Dim detailParts As New List(Of String)&#xA;&#xA;    If Not String.IsNullOrEmpty(tooth) Then detailParts.Add(&quot;Tooth: &quot; &amp; tooth)&#xA;    If Not String.IsNullOrEmpty(dos) Then detailParts.Add(dos)&#xA;    If Not String.IsNullOrEmpty(area) Then detailParts.Add(&quot;Area: &quot; &amp; area)&#xA;    If Not String.IsNullOrEmpty(surface) Then detailParts.Add(&quot;Surface: &quot; &amp; surface)&#xA;&#xA;    Dim detailString As String = String.Join(&quot;, &quot;, detailParts)&#xA;&#xA;    Console.WriteLine(&quot;Detail = &quot; &amp; detailString)&#xA;&#xA;    Dim matched As Boolean = False&#xA;&#xA;    ' Search categories&#xA;    For Each cat In categories.Keys&#xA;&#xA;        If categories(cat).Item2.Contains(code) Then&#xA;&#xA;            Dim cell As String = categories(cat).Item1&#xA;&#xA;            Console.WriteLine(&quot;Matched Category: &quot; &amp; cat &amp; &quot; -&gt; &quot; &amp; cell)&#xA;&#xA;            If String.IsNullOrEmpty(cellMap(cell)) Then&#xA;                cellMap(cell) = code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            Else&#xA;                cellMap(cell) &amp;= &quot;; &quot; &amp; code&#xA;                If detailString &lt;&gt; &quot;&quot; Then&#xA;                    cellMap(cell) &amp;= &quot; - &quot; &amp; detailString&#xA;                End If&#xA;            End If&#xA;&#xA;            matched = True&#xA;            Exit For&#xA;&#xA;        End If&#xA;&#xA;    Next&#xA;&#xA;    ' Not matched&#xA;    If Not matched Then&#xA;&#xA;        Dim comment As String = code&#xA;        If detailString &lt;&gt; &quot;&quot; Then&#xA;            comment &amp;= &quot; - &quot; &amp; detailString&#xA;        End If&#xA;&#xA;        Console.WriteLine(&quot;Added to Additional Comments:&quot;)&#xA;        Console.WriteLine(comment)&#xA;&#xA;        additionalComments.Add(comment)&#xA;&#xA;    End If&#xA;&#xA;Next&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== SUMMARY =====&quot;)&#xA;Console.WriteLine(&quot;Additional Comments Count = &quot; &amp; additionalComments.Count)&#xA;&#xA;For Each c As String In additionalComments&#xA;    Console.WriteLine(c)&#xA;Next&#xA;&#xA;If additionalComments.Count &gt; 0 Then&#xA;    cellMap(&quot;B46&quot;) = String.Join(&quot;; &quot;, additionalComments)&#xA;Else&#xA;    cellMap(&quot;B46&quot;) = &quot;No additional history&quot;&#xA;End If&#xA;&#xA;Console.WriteLine(&quot;&quot;)&#xA;Console.WriteLine(&quot;===== CELL MAP =====&quot;)&#xA;&#xA;For Each kvp In cellMap&#xA;    Console.WriteLine(kvp.Key &amp; &quot; = &quot; &amp; kvp.Value)&#xA;Next&#xA;&#xA;historyCellMap = cellMap" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="686,291" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
                                           <ui:InvokeCode.Arguments>
                                             <InArgument x:TypeArguments="sd2:DataTable" x:Key="historyData">[history_table]</InArgument>
                                             <InArgument x:TypeArguments="x:String" x:Key="detailsText">[details]</InArgument>
                                             <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="historyCellMap">[historyCellMap]</OutArgument>
                                           </ui:InvokeCode.Arguments>
                                         </ui:InvokeCode>
-                                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,468" sap2010:WorkflowViewState.IdRef="CommentOut_25">
+                                        <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,472" sap2010:WorkflowViewState.IdRef="CommentOut_25">
                                           <ui:CommentOut.Body>
-                                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,366" sap2010:WorkflowViewState.IdRef="Sequence_56">
+                                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,366" sap2010:WorkflowViewState.IdRef="Sequence_56">
                                               <sap:WorkflowViewStateService.ViewState>
                                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                 </scg:Dictionary>
                                               </sap:WorkflowViewStateService.ViewState>
-                                              <uix:NMouseScroll KeyModifiers="{x:Null}" ContinueOnError="True" Direction="[UiPath.UIAutomationNext.Enums.NScrollDirection.Up]" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,306" sap2010:WorkflowViewState.IdRef="NMouseScroll_11" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                                              <uix:NMouseScroll KeyModifiers="{x:Null}" ContinueOnError="True" Direction="[UiPath.UIAutomationNext.Enums.NScrollDirection.Up]" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,306" sap2010:WorkflowViewState.IdRef="NMouseScroll_11" InteractionMode="HardwareEvents" MovementUnits="10" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
                                                 <uix:NMouseScroll.SearchedElement>
                                                   <uix:SearchedElement>
                                                     <uix:SearchedElement.InUiElement>
@@ -880,7 +880,7 @@
                         </ActivityAction>
                       </ui:ForEach.Body>
                     </ui:ForEach>
-                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Limitations'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="828,194" sap2010:WorkflowViewState.IdRef="NClick_27" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Limitations'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="828,198" sap2010:WorkflowViewState.IdRef="NClick_27" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" Version="V5">
                       <uix:NClick.Target>
                         <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/history/6708000691171-04" CVScreenId="a60f4f87-67e8-4678-a848-bd08ee313ac2" ContentHash="MSoZrL5D80-5KXCRt7xOcA" CvTextArea="536, 431, 122, 16" CvTextArgument="Dental Benefits" CvType="Text" DesignTimeRectangle="536, 431, 122, 16" ElementVisibilityArgument="Interactive" Guid="7663dca2-2e33-4f4f-af6f-bd83608ff1cd" InformativeScreenshot="f993be3b0fb20d64d285acaca4420c3e.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/1KINpCnZ8k-Eg1iyC0OaFQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="CV" Version="V6" WaitForReadyArgument="Interactive">
                           <uix:TargetAnchorable.Anchors>
@@ -891,8 +891,8 @@
                         </uix:TargetAnchorable>
                       </uix:NClick.Target>
                     </uix:NClick>
-                    <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="828,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
-                    <uix:NGetText DisplayName="Get Text 'Name'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="828,143" sap2010:WorkflowViewState.IdRef="NGetText_16" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[name]" Version="V5">
+                    <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="828,127" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                    <uix:NGetText DisplayName="Get Text 'Name'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="828,147" sap2010:WorkflowViewState.IdRef="NGetText_16" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[name]" Version="V5">
                       <uix:NGetText.Target>
                         <uix:TargetAnchorable BrowserURL="app.deltadentalil.com/provider/find-a-patient/dental-benefits/6708096560208-02" ContentHash="JMtR1AsDFUudj91v26GLLg" DesignTimeRectangle="798, 575, 280, 14" ElementType="Text" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl parentid='mat-tab-nav-panel-1' tag='SPAN' type='' class='table-info--value bold' matching:parentid='fuzzy' fuzzylevel:parentid='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' /&gt;" Guid="0d63d0fb-5fa8-4674-88a1-11ce566f2d95" InformativeScreenshot="8dbabd6d4e2db43987b8bde8af6e1aef.jpg" Reference="TbIVkaqLgUmwT-raVvlgvg/9Cys_bJMbkWzIWTnKP_how" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Provider Portal' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
                           <uix:TargetAnchorable.Anchors>
@@ -903,7 +903,7 @@
                         </uix:TargetAnchorable>
                       </uix:NGetText.Target>
                     </uix:NGetText>
-                    <uix:NGetText DisplayName="Get Text 'Relationship'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="828,143" sap2010:WorkflowViewState.IdRef="NGetText_17" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[groupname]" Version="V5">
+                    <uix:NGetText DisplayName="Get Text 'Relationship'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="828,147" sap2010:WorkflowViewState.IdRef="NGetText_17" ScopeIdentifier="03da5b13-59be-4dec-bd5e-4b147f4f18eb" TextString="[groupname]" Version="V5">
                       <uix:NGetText.ContinueOnError>
                         <InArgument x:TypeArguments="x:Boolean">
                           <Literal x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="Literal`1_1" Value="True" />
@@ -964,15 +964,15 @@
                         <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(Of String, String)]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="828,565" sap2010:WorkflowViewState.IdRef="CommentOut_10">
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="828,453" sap2010:WorkflowViewState.IdRef="CommentOut_10">
                       <ui:CommentOut.Body>
-                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,454" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,338" sap2010:WorkflowViewState.IdRef="Sequence_33">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:InvokeCode Code="Dim dict As New Dictionary(Of String, String)&#xA;&#xA;' Normalize line breaks&#xA;Dim cleanText As String = detailsText.Replace(vbCr, vbLf)&#xA;cleanText = System.Text.RegularExpressions.Regex.Replace(cleanText, &quot;\n{2,}&quot;, vbLf &amp; vbLf)&#xA;&#xA;' Helper function to extract value after a label&#xA;Dim ExtractField As Func(Of String, String) = Function(label As String) As String&#xA;    Dim pattern As String = label &amp; &quot;\s*:\s*(.*?)(?=\n\s*\w+\s*:\s*|$)&quot;&#xA;    Dim match As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(cleanText, pattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;    If match.Success Then&#xA;        Return match.Groups(1).Value.Trim()&#xA;    Else&#xA;        Return &quot;&quot;&#xA;    End If&#xA;End Function&#xA;&#xA;dict(&quot;Name&quot;) = ExtractField(&quot;Name&quot;)&#xA;dict(&quot;Relationship&quot;) = ExtractField(&quot;Relationship&quot;)&#xA;dict(&quot;GroupName&quot;) = ExtractField(&quot;Group Name&quot;)&#xA;dict(&quot;GroupNumber&quot;) = ExtractField(&quot;Group Number&quot;)&#xA;dict(&quot;BenefitPlanName&quot;) = ExtractField(&quot;Benefit Plan Name&quot;)&#xA;dict(&quot;ID&quot;) = ExtractField(&quot;ID&quot;)&#xA;dict(&quot;Product&quot;) = ExtractField(&quot;Product&quot;)&#xA;dict(&quot;EffectiveDate&quot;) = ExtractField(&quot;Effective Date&quot;)&#xA;dict(&quot;TerminationDate&quot;) = ExtractField(&quot;Termination Date&quot;)&#xA;dict(&quot;Status&quot;) = ExtractField(&quot;Status&quot;)&#xA;&#xA;patientDict = dict" ContinueOnError="True" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="616,394" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                          <ui:InvokeCode Code="Dim dict As New Dictionary(Of String, String)&#xA;&#xA;' Normalize line breaks&#xA;Dim cleanText As String = detailsText.Replace(vbCr, vbLf)&#xA;cleanText = System.Text.RegularExpressions.Regex.Replace(cleanText, &quot;\n{2,}&quot;, vbLf &amp; vbLf)&#xA;&#xA;' Helper function to extract value after a label&#xA;Dim ExtractField As Func(Of String, String) = Function(label As String) As String&#xA;    Dim pattern As String = label &amp; &quot;\s*:\s*(.*?)(?=\n\s*\w+\s*:\s*|$)&quot;&#xA;    Dim match As System.Text.RegularExpressions.Match = System.Text.RegularExpressions.Regex.Match(cleanText, pattern, System.Text.RegularExpressions.RegexOptions.Singleline)&#xA;    If match.Success Then&#xA;        Return match.Groups(1).Value.Trim()&#xA;    Else&#xA;        Return &quot;&quot;&#xA;    End If&#xA;End Function&#xA;&#xA;dict(&quot;Name&quot;) = ExtractField(&quot;Name&quot;)&#xA;dict(&quot;Relationship&quot;) = ExtractField(&quot;Relationship&quot;)&#xA;dict(&quot;GroupName&quot;) = ExtractField(&quot;Group Name&quot;)&#xA;dict(&quot;GroupNumber&quot;) = ExtractField(&quot;Group Number&quot;)&#xA;dict(&quot;BenefitPlanName&quot;) = ExtractField(&quot;Benefit Plan Name&quot;)&#xA;dict(&quot;ID&quot;) = ExtractField(&quot;ID&quot;)&#xA;dict(&quot;Product&quot;) = ExtractField(&quot;Product&quot;)&#xA;dict(&quot;EffectiveDate&quot;) = ExtractField(&quot;Effective Date&quot;)&#xA;dict(&quot;TerminationDate&quot;) = ExtractField(&quot;Termination Date&quot;)&#xA;dict(&quot;Status&quot;) = ExtractField(&quot;Status&quot;)&#xA;&#xA;patientDict = dict" ContinueOnError="True" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="416,278" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
                             <ui:InvokeCode.Arguments>
                               <InArgument x:TypeArguments="x:String" x:Key="detailsText">[details]</InArgument>
                               <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="patientDict">[patientDict]</OutArgument>
@@ -981,7 +981,7 @@
                         </Sequence>
                       </ui:CommentOut.Body>
                     </ui:CommentOut>
-                    <Assign sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="Assign_15">
+                    <Assign sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="Assign_15">
                       <Assign.To>
                         <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[patientCellMap]</OutArgument>
                       </Assign.To>
@@ -997,60 +997,60 @@
 }]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="828,1271" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_3" InstanceCachePeriod="3000" WorkbookPath="[templatepath]">
+                    <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="828,1283" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_3" InstanceCachePeriod="3000" WorkbookPath="[templatepath]">
                       <ui:ExcelApplicationScope.Body>
                         <ActivityAction x:TypeArguments="ui:WorkbookApplication">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="756,1129" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="628,1137" sap2010:WorkflowViewState.IdRef="Sequence_21">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each currentKeyValuePairOfTextAndText" sap:VirtualizedContainerService.HintSize="722,1069" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[coverageCellMap]">
+                            <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each currentKeyValuePairOfTextAndText" sap:VirtualizedContainerService.HintSize="594,1073" sap2010:WorkflowViewState.IdRef="ForEach`1_5" Values="[coverageCellMap]">
                               <ui:ForEach.Body>
                                 <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="currentKeyValuePairOfTextAndText" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="720,947" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="592,947" sap2010:WorkflowViewState.IdRef="Sequence_22">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:ExcelWriteCell Cell="[currentKeyValuePairOfTextAndText.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="686,120" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_4" SheetName="Sheet1" Text="[currentKeyValuePairOfTextAndText.Value]" />
-                                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="686,767" sap2010:WorkflowViewState.IdRef="CommentOut_26">
+                                    <ui:ExcelWriteCell Cell="[currentKeyValuePairOfTextAndText.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="558,124" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_4" SheetName="Sheet1" Text="[currentKeyValuePairOfTextAndText.Value]" />
+                                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="558,759" sap2010:WorkflowViewState.IdRef="CommentOut_26">
                                       <ui:CommentOut.Body>
-                                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="650,665" sap2010:WorkflowViewState.IdRef="Sequence_57">
+                                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="522,653" sap2010:WorkflowViewState.IdRef="Sequence_57">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                             </scg:Dictionary>
                                           </sap:WorkflowViewStateService.ViewState>
-                                          <If Condition="[nohistory = False]" sap:VirtualizedContainerService.HintSize="616,605" sap2010:WorkflowViewState.IdRef="If_9">
+                                          <If Condition="[nohistory = False]" sap:VirtualizedContainerService.HintSize="488,593" sap2010:WorkflowViewState.IdRef="If_9">
                                             <If.Then>
-                                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,353" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,369" sap2010:WorkflowViewState.IdRef="Sequence_38">
                                                 <sap:WorkflowViewStateService.ViewState>
                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                   </scg:Dictionary>
                                                 </sap:WorkflowViewStateService.ViewState>
-                                                <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,293" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[historyCellMap]">
+                                                <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,305" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[historyCellMap]">
                                                   <ui:ForEach.Body>
                                                     <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
                                                       <ActivityAction.Argument>
                                                         <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="CurrentItem" />
                                                       </ActivityAction.Argument>
-                                                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,179" sap2010:WorkflowViewState.IdRef="Sequence_20">
                                                         <sap:WorkflowViewStateService.ViewState>
                                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                                           </scg:Dictionary>
                                                         </sap:WorkflowViewStateService.ViewState>
-                                                        <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="Sheet1" Text="[CurrentItem.Value]" />
+                                                        <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,115" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_3" SheetName="Sheet1" Text="[CurrentItem.Value]" />
                                                       </Sequence>
                                                     </ActivityAction>
                                                   </ui:ForEach.Body>
@@ -1058,7 +1058,7 @@
                                               </Sequence>
                                             </If.Then>
                                             <If.Else>
-                                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,94" sap2010:WorkflowViewState.IdRef="Sequence_39">
                                                 <sap:WorkflowViewStateService.ViewState>
                                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1078,31 +1078,31 @@
                         </ActivityAction>
                       </ui:ExcelApplicationScope.Body>
                     </ui:ExcelApplicationScope>
-                    <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="828,495" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" WorkbookPath="[templatepath]">
+                    <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="828,515" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_2" WorkbookPath="[templatepath]">
                       <ui:ExcelApplicationScope.Body>
                         <ActivityAction x:TypeArguments="ui:WorkbookApplication">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,353" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,369" sap2010:WorkflowViewState.IdRef="Sequence_18">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="616,293" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[patientCellMap]">
+                            <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:String)" CurrentIndex="{x:Null}" DisplayName="For Each CurrentItem" sap:VirtualizedContainerService.HintSize="452,305" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[patientCellMap]">
                               <ui:ForEach.Body>
                                 <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:String)">
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:String)" Name="CurrentItem" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,171" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,179" sap2010:WorkflowViewState.IdRef="Sequence_19">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="Sheet1" Text="[CurrentItem.Value]" />
+                                    <ui:ExcelWriteCell Cell="[CurrentItem.Key]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,115" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_2" SheetName="Sheet1" Text="[CurrentItem.Value]" />
                                   </Sequence>
                                 </ActivityAction>
                               </ui:ForEach.Body>
@@ -1116,8 +1116,8 @@
                         </InArgument>
                       </ui:ExcelApplicationScope.InstanceCachePeriod>
                     </ui:ExcelApplicationScope>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[details]" />
-                    <Assign sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[details]" />
+                    <Assign sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="Assign_1">
                       <Assign.To>
                         <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[codeToCellMap]</OutArgument>
                       </Assign.To>
@@ -1175,31 +1175,31 @@
 }]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[infoTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="828,546" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+                    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[infoTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="828,606" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
                       <ui:ForEachRow.Body>
                         <ActivityAction x:TypeArguments="sd2:DataRow">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="sd2:DataRow" Name="CurrentRow" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="718,364" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="518,420" sap2010:WorkflowViewState.IdRef="Sequence_6">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="684,304" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" WorkbookPath="[templatepath]">
+                            <ui:ExcelApplicationScope DisplayName="Excel Application Scope" sap:VirtualizedContainerService.HintSize="484,356" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" WorkbookPath="[templatepath]">
                               <ui:ExcelApplicationScope.Body>
                                 <ActivityAction x:TypeArguments="ui:WorkbookApplication">
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,171" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,179" sap2010:WorkflowViewState.IdRef="Sequence_7">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:ExcelWriteCell Cell="[codeToCellMap(CurrentRow(&quot;Procedure Code&quot;).ToString())]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="616,111" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="Sheet1" Text="[CurrentRow(&quot;Frequency and Percentage&quot;).ToString]" />
+                                    <ui:ExcelWriteCell Cell="[codeToCellMap(CurrentRow(&quot;Procedure Code&quot;).ToString())]" DisplayName="Write Cell" sap:VirtualizedContainerService.HintSize="416,115" sap2010:WorkflowViewState.IdRef="ExcelWriteCell_1" SheetName="Sheet1" Text="[CurrentRow(&quot;Frequency and Percentage&quot;).ToString]" />
                                   </Sequence>
                                 </ActivityAction>
                               </ui:ExcelApplicationScope.Body>
@@ -1208,7 +1208,7 @@
                         </ActivityAction>
                       </ui:ForEachRow.Body>
                     </ui:ForEachRow>
-                    <Assign sap:VirtualizedContainerService.HintSize="828,175" sap2010:WorkflowViewState.IdRef="Assign_19">
+                    <Assign sap:VirtualizedContainerService.HintSize="828,179" sap2010:WorkflowViewState.IdRef="Assign_19">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[newFilePath]</OutArgument>
                       </Assign.To>
@@ -1219,20 +1219,20 @@
 )]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:RenameFileX FileResource="{x:Null}" OutputFileResource="{x:Null}" DisplayName="Rename File" FilePath="[templatePath]" sap:VirtualizedContainerService.HintSize="828,223" sap2010:WorkflowViewState.IdRef="RenameFileX_1" KeepExtension="True" NewName="[System.IO.Path.GetFileName(newFilePath)]" />
-                    <ugad:GoogleDriveApplicationScope ContinueOnError="{x:Null}" Account="mohammeds@tusksupportpartners.com" ConnectionAccountName="mohammeds@tusksupportpartners.com #2" ConnectionId="ba0aaa90-88ea-4266-bf17-b3d49afb2900" Connector="uipath-google-drive" DisplayName="Use Google Drive" sap:VirtualizedContainerService.HintSize="828,499" sap2010:WorkflowViewState.IdRef="GoogleDriveApplicationScope_1" Timeout="1000" UseConnectionService="True" UserEmail="mohammeds@tusksupportpartners.com">
+                    <ui:RenameFileX FileResource="{x:Null}" OutputFileResource="{x:Null}" DisplayName="Rename File" FilePath="[templatePath]" sap:VirtualizedContainerService.HintSize="828,227" sap2010:WorkflowViewState.IdRef="RenameFileX_1" KeepExtension="True" NewName="[System.IO.Path.GetFileName(newFilePath)]" />
+                    <ugad:GoogleDriveApplicationScope ContinueOnError="{x:Null}" Account="mohammeds@tusksupportpartners.com" ConnectionAccountName="mohammeds@tusksupportpartners.com #2" ConnectionId="ba0aaa90-88ea-4266-bf17-b3d49afb2900" Connector="uipath-google-drive" DisplayName="Use Google Drive" sap:VirtualizedContainerService.HintSize="828,511" sap2010:WorkflowViewState.IdRef="GoogleDriveApplicationScope_1" Timeout="1000" UseConnectionService="True" UserEmail="mohammeds@tusksupportpartners.com">
                       <ugad:GoogleDriveApplicationScope.Body>
                         <ActivityAction x:TypeArguments="ugad:IGoogleDriveTarget">
                           <ActivityAction.Argument>
                             <DelegateInArgument x:TypeArguments="ugad:IGoogleDriveTarget" Name="GoogleDrive" />
                           </ActivityAction.Argument>
-                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,324" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,332" sap2010:WorkflowViewState.IdRef="Sequence_25">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <uga:UploadFile ContinueOnError="{x:Null}" DriveTarget="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" Convert="False" DisplayName="Upload File" sap:VirtualizedContainerService.HintSize="616,264" sap2010:WorkflowViewState.IdRef="UploadFile_1" LocalFilePath="[newFilePath]" ParentFolderName="templates" ParentId="https://drive.google.com/drive/folders/1BUNQTjaQaQgVlEMNIGhWB7j6wg0q0MuT?usp=drive_link" ParentIdSelectionMode="Browse" SupportsTeamDrives="False" UpdateExisting="False" />
+                            <uga:UploadFile ContinueOnError="{x:Null}" DriveTarget="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" Convert="False" DisplayName="Upload File" sap:VirtualizedContainerService.HintSize="416,268" sap2010:WorkflowViewState.IdRef="UploadFile_1" LocalFilePath="[newFilePath]" ParentFolderName="templates" ParentId="https://drive.google.com/drive/folders/1BUNQTjaQaQgVlEMNIGhWB7j6wg0q0MuT?usp=drive_link" ParentIdSelectionMode="Browse" SupportsTeamDrives="False" UpdateExisting="False" />
                           </Sequence>
                         </ActivityAction>
                       </ugad:GoogleDriveApplicationScope.Body>
@@ -1247,7 +1247,7 @@
                         </InArgument>
                       </ugad:GoogleDriveApplicationScope.CredentialSecret>
                     </ugad:GoogleDriveApplicationScope>
-                    <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[templatePath1]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="828,215" sap2010:WorkflowViewState.IdRef="CopyFile_1" Path="[downloadspath]" />
+                    <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[templatePath1]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="828,219" sap2010:WorkflowViewState.IdRef="CopyFile_1" Path="[downloadspath]" />
                   </Sequence>
                 </ActivityAction>
               </ui:ForEachRow.Body>
